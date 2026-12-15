@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Sage Compagnon — Académie sanitaire</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.MISS_AKA_CONFIG = {
+      supabaseUrl: "https://tyafgmlrehwbgpgjqulp.supabase.co",
+      supabaseAnonKey: "sb_publishable_mP0yWch07mY9cDeVag3kgg_XZM0g38g"
+    };
+  </script>
+  <script src="app.js" defer></script>
+
+  <style>
+    .sp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .sp-card {
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 12px;
+      padding: 1.15rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .sp-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sp-card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .sp-card-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .sp-card-status.read {
+      color: #0f766e;
+    }
+    .sp-card h3 {
+      margin: 0.35rem 0;
+      font-size: 1.05rem;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .sp-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.48;
+    }
+    .sp-card-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+    .sp-btn {
+      flex: 1;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #0284c7;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .sp-btn:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .sp-btn-secondary {
+      border-color: #0f766e;
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+    .sp-btn-secondary:hover {
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .sp-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.9rem 0;
+    }
+    .sp-filter-btn {
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sp-filter-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    .sp-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin: 0.85rem 0 1.1rem 0;
+      padding: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .sp-controls-row select {
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.88rem;
+    }
+    .exo-block {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1.15rem;
+      background: #ffffff;
+    }
+    .exo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .exo-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .exo-context {
+      background: #f8fafc;
+      border-left: 4px solid #0284c7;
+      padding: 0.85rem 1rem;
+      margin: 0.7rem 0;
+      font-size: 0.92rem;
+      color: #1e293b;
+      line-height: 1.52;
+      border-radius: 0 8px 8px 0;
+    }
+    .exo-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+      margin: 0.8rem 0;
+    }
+    .exo-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      line-height: 1.42;
+    }
+    .exo-option:hover {
+      background: #f8fafc;
+    }
+    .exo-feedback {
+      margin-top: 0.8rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      line-height: 1.52;
+      display: none;
+    }
+    .exo-feedback.ok {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+    }
+    .exo-feedback.ko {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+    }
+    .dialog-section {
+      margin-bottom: 1.2rem;
+    }
+    .dialog-section h4 {
+      margin: 0 0 0.45rem 0;
+      color: #0f766e;
+      font-size: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.28rem;
+    }
+    .dialog-section p {
+      margin: 0.35rem 0;
+      line-height: 1.55;
+      font-size: 0.93rem;
+      color: #1e293b;
+    }
+    .dialog-section ul, .dialog-section ol {
+      margin: 0.35rem 0 0.35rem 1.25rem;
+      padding: 0;
+      line-height: 1.55;
+      font-size: 0.92rem;
+      color: #1e293b;
+    }
+    .dialog-section li {
+      margin-bottom: 0.3rem;
+    }
+    .formula-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      color: #166534;
+      margin: 0.45rem 0;
+      line-height: 1.45;
+    }
+    .lesson-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.6rem 0;
+      font-size: 0.86rem;
+    }
+    .lesson-table th, .lesson-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .lesson-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .exam-alert-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.89rem;
+      color: #78350f;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Vue Connexion -->
+  <div id="loginView">
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <img src="logo.png" alt="Logo Mon Sage Compagnon" class="brand-logo" />
+          <div>
+            <div class="brand-title">Mon Sage Compagnon</div>
+            <div class="brand-subtitle">Académie &amp; compagnon d'étude sanitaire</div>
+          </div>
+        </div>
+        <span id="network">• En ligne</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel hero-panel">
+        <p class="eyebrow">PRÉPARATION &amp; ÉVALUATION SANITAIRE</p>
+        <h1>Mon Sage Compagnon</h1>
+        <p>
+          Programme complet et détaillé de Santé Publique (10 Unités d'Enseignement) accompagné de 50 exercices corrigés pas à pas et d'un calculateur épidémiologique.
+        </p>
+        <div class="hero-visual">
+          <img src="logo.png" alt="Mon Sage Compagnon — Groupe de formation en santé" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Connexion apprenant</h2>
+        <p>Connectez-vous avec votre compte pour accéder aux épreuves et enregistrer vos résultats.</p>
+
+        <form id="loginForm">
+          <label for="loginEmail">
+            Adresse e-mail
+            <input
+              id="loginEmail"
+              type="email"
+              autocomplete="email"
+              placeholder="exemple@domaine.com"
+              required
+            />
+          </label>
+
+          <label for="loginPassword">
+            Mot de passe
+            <input
+              id="loginPassword"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Votre mot de passe"
+              required
+            />
+          </label>
+
+          <div class="form-actions">
+            <button id="loginSubmit" type="submit" class="primary">Se connecter</button>
+          </div>
+
+          <p id="loginError" class="form-error hidden" role="alert"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Mon Sage Compagnon • Support pédagogique — ne remplace pas les protocoles officiels ni l'avis d'un professionnel habilité.</p>
+    </footer>
+  </div>
+
+  <!-- Vue Application (connecté) -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <button
+            id="openDrawerBtn"
+            type="button"
+            class="menu-trigger"
+            aria-label="Ouvrir le menu latéral"
+            aria-controls="sideDrawer"
+            aria-expanded="false"
+          >
+            <span class="menu-lines" aria-hidden="true"></span>
+          </button>
+          <img src="logo.png" alt="Logo Mon Sage Compagnon" class="brand-logo" />
+          <div>
+            <div class="brand-title">Mon Sage Compagnon</div>
+            <div class="brand-subtitle">Académie sanitaire — Santé Publique (10 UE &amp; 50 Exercices)</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span id="network">• En ligne</span>
+          <button id="logout" type="button">Déconnexion</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Voile sombre + Menu latéral -->
+    <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+    <aside
+      id="sideDrawer"
+      class="side-drawer"
+      aria-label="Menu de navigation Mon Sage Compagnon"
+      aria-hidden="true"
+    >
+      <div class="drawer-top">
+        <div class="drawer-profile">
+          <img src="logo.png" alt="Profil Mon Sage Compagnon" class="drawer-avatar" />
+          <div class="drawer-profile-meta">
+            <span class="drawer-badge">ESPACE ACTIF</span>
+            <div id="drawerUserName" class="drawer-user-name">Apprenant</div>
+            <div id="drawerUserRole" class="drawer-user-role">Rôle : Apprenant</div>
+          </div>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="drawer-close" aria-label="Fermer le menu">
+          ✕
+        </button>
+      </div>
+
+      <div class="drawer-scroll">
+        <div class="drawer-section-label">Navigation</div>
+        <nav class="drawer-nav">
+          <button type="button" class="drawer-link is-active" data-target="section-welcome">
+            <span class="drawer-icon" aria-hidden="true">🏠</span>
+            <span>Accueil &amp; statut</span>
+          </button>
+          <button type="button" class="drawer-link" data-target="section-modules">
+            <span class="drawer-icon" aria-hidden="true">📚</span>
+            <span>Cours détaillés (10 Modules)</span>
+          </button>
+          <button type="button" class="drawer-link" data-target="section-exams">
+            <span class="drawer-icon" aria-hidden="true">🩺</span>
+            <span>50 Exercices &amp; Cas corrigés</span>
+          </button>
+          <button type="button" class="drawer-link" data-target="section-calc">
+            <span class="drawer-icon" aria-hidden="true">🧮</span>
+            <span>Calculateur épidémiologique</span>
+          </button>
+          <button type="button" class="drawer-link" data-target="section-space">
+            <span class="drawer-icon" aria-hidden="true">📊</span>
+            <span>Mon espace &amp; progression</span>
+          </button>
+        </nav>
+
+        <div class="drawer-section-label">Actions rapides</div>
+        <div class="drawer-quick-actions">
+          <button type="button" id="drawerQuickEpidemio" class="drawer-action-card">
+            <strong>Repère Épidémiologie</strong>
+            <span>Ouvrir la leçon complète UE 4</span>
+          </button>
+          <button type="button" id="drawerSyncNow" class="drawer-action-card">
+            <strong>Réinitialiser l'entraînement</strong>
+            <span>Effacer mes réponses enregistrées</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" id="drawerLogoutBtn" class="drawer-logout">
+          Se déconnecter
+        </button>
+      </div>
+    </aside>
+
+    <main>
+      <!-- Accueil / Profil -->
+      <section id="section-welcome" class="panel welcome-card">
+        <p class="eyebrow">ESPACE APPRENANT</p>
+        <h2>Bonjour, <span id="userDisplayName">Apprenant</span> 👋</h2>
+        <p>Révisez les 10 leçons complètes du programme officiel de Santé Publique et entraînez-vous sur 50 exercices gradués (calculs d'indicateurs, études de cas cliniques et analyses conceptuelles).</p>
+
+        <div class="status-pills">
+          <span id="roleLabel">Rôle : Apprenant</span>
+          <span id="syncLabel">Connecté à Mon Sage Compagnon</span>
+          <span>10 Leçons complètes • 50 Exercices corrigés</span>
+        </div>
+      </section>
+
+      <!-- Programme complet de Santé Publique -->
+      <section id="section-modules" class="panel">
+        <p class="eyebrow">PROGRAMME COMPLET DE SANTÉ PUBLIQUE</p>
+        <h2>10 Leçons détaillées par Unité d'Enseignement</h2>
+        <p>Ouvrez chaque leçon pour étudier le cours magistral structuré, les tableaux comparatifs, les formules mathématiques et les pièges fréquents aux examens.</p>
+
+        <div class="sp-filter-bar" id="moduleFilters">
+          <button type="button" class="sp-filter-btn active" data-cat="all">Toutes les UE (10)</button>
+          <button type="button" class="sp-filter-btn" data-cat="fondamentaux">Fondamentaux &amp; Système (UE 1–2)</button>
+          <button type="button" class="sp-filter-btn" data-cat="epidemio">Démographie &amp; Épidémiologie (UE 3–6)</button>
+          <button type="button" class="sp-filter-btn" data-cat="programmes">PEV &amp; Santé Mère-Enfant (UE 7–8)</button>
+          <button type="button" class="sp-filter-btn" data-cat="gestion">WASH, Planification &amp; IEC (UE 9–10)</button>
+        </div>
+
+        <div id="modules" class="sp-grid"></div>
+      </section>
+
+      <!-- 50 Exercices approfondis & Études de cas -->
+      <section id="section-exams" class="panel">
+        <p class="eyebrow">BANQUE D'ENTRAÎNEMENT INTENSIF — 50 EXERCICES</p>
+        <h2>Exercices approfondis &amp; Cas pratiques corrigés</h2>
+        <p>5 exercices ciblés par Unité d'Enseignement (50 au total). Filtrez par module ou par type d'épreuve pour consolider votre maîtrise méthodologique.</p>
+
+        <div class="sp-controls-row">
+          <label for="exoUeSelect" style="font-size: 0.86rem; font-weight: 600;">
+            Filtrer par leçon :
+            <select id="exoUeSelect">
+              <option value="all">Toutes les leçons (50 exercices)</option>
+              <option value="UE 1">UE 1 — Concepts, Déterminants &amp; Prévention (Ex. 1–5)</option>
+              <option value="UE 2">UE 2 — Pyramide Sanitaire &amp; CSU (Ex. 6–10)</option>
+              <option value="UE 3">UE 3 — Démographie &amp; Mortalité (Ex. 11–15)</option>
+              <option value="UE 4">UE 4 — Épidémiologie Descriptive (Ex. 16–20)</option>
+              <option value="UE 5">UE 5 — Épidémiologie Analytique &amp; Tests (Ex. 21–25)</option>
+              <option value="UE 6">UE 6 — Surveillance SIMR &amp; Épidémies (Ex. 26–30)</option>
+              <option value="UE 7">UE 7 — PEV &amp; Chaîne du Froid (Ex. 31–35)</option>
+              <option value="UE 8">UE 8 — SMI, SONU, PCIME &amp; Nutrition (Ex. 36–40)</option>
+              <option value="UE 9">UE 9 — Hygiène du Milieu, WASH &amp; DBM (Ex. 41–45)</option>
+              <option value="UE 10">UE 10 — Planification, Économie &amp; IEC (Ex. 46–50)</option>
+            </select>
+          </label>
+
+          <div class="sp-filter-bar" id="exoFilters" style="margin: 0;">
+            <button type="button" class="sp-filter-btn active" data-level="all">Tous types</button>
+            <button type="button" class="sp-filter-btn" data-level="calcul">Calculs &amp; Formules</button>
+            <button type="button" class="sp-filter-btn" data-level="cas">Études de cas terrain</button>
+            <button type="button" class="sp-filter-btn" data-level="concept">Concepts &amp; Stratégies</button>
+          </div>
+        </div>
+
+        <div id="exoCounterBanner" style="font-size: 0.85rem; color: #475569; margin-bottom: 0.8rem; font-weight: 600;"></div>
+        <div id="exam-container"></div>
+        <div id="my-results-container" class="results-history"></div>
+      </section>
+
+      <!-- Calculateur sanitaire enrichi -->
+      <section id="section-calc" class="panel">
+        <p class="eyebrow">OUTILS PRATIQUES DE TERRAIN</p>
+        <h2>Calculateur épidémiologique &amp; démographique</h2>
+        <p>Sélectionnez un indicateur pour vérifier les définitions exactes du numérateur et du dénominateur et interpréter le résultat.</p>
+
+        <form id="calcForm" onsubmit="return false;">
+          <label for="formula">
+            Indicateur de santé publique
+            <select id="formula">
+              <option value="coverage">Couverture vaccinale (%)</option>
+              <option value="dropout_rate">Taux d'abandon vaccinal spécifique (%)</option>
+              <option value="incidence">Taux d'incidence cumulée (pour 1 000)</option>
+              <option value="prevalence">Prévalence instantanée (%)</option>
+              <option value="attack_rate">Taux d'attaque épidémique (%)</option>
+              <option value="lethality">Taux de létalité (%)</option>
+              <option value="infant_mortality">Taux de mortalité infantile (pour 1 000 NV)</option>
+              <option value="maternal_mortality">Ratio de mortalité maternelle (pour 100 000 NV)</option>
+              <option value="sensitivity">Sensibilité d'un test de dépistage (%)</option>
+              <option value="specificity">Spécificité d'un test de dépistage (%)</option>
+              <option value="vpp">Valeur Prédictive Positive — VPP (%)</option>
+              <option value="relative_risk">Risque Relatif (RR = Incidence exposés / non-exposés)</option>
+            </select>
+          </label>
+
+          <div class="grid-2">
+            <label for="num" id="numLabel">
+              Enfants vaccinés dans la cible
+              <input id="num" type="number" step="any" placeholder="Ex. 850" />
+            </label>
+
+            <label for="den" id="denLabel">
+              Population cible totale
+              <input id="den" type="number" step="any" placeholder="Ex. 1000" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button id="calculate" type="button" class="primary">Calculer et interpréter</button>
+          </div>
+        </form>
+
+        <div id="calcResult" aria-live="polite">
+          Outil pédagogique : saisissez le numérateur et le dénominateur pour obtenir le calcul commenté.
+        </div>
+      </section>
+
+      <!-- Synthèse de progression -->
+      <section id="section-space" class="panel">
+        <p class="eyebrow">VOTRE APPRENTISSAGE</p>
+        <h2>Mon espace &amp; Suivi de maîtrise</h2>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong id="visitedCount">0 / 10</strong>
+            <span>Leçons étudiées</span>
+          </div>
+          <div class="stat-box">
+            <strong id="exoSolvedCount">0 / 50</strong>
+            <span>Exercices traités</span>
+          </div>
+          <div class="stat-box">
+            <strong id="exoScoreAvg">0%</strong>
+            <span>Taux de réussite</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Mon Sage Compagnon • Support pédagogique — ne remplace pas les protocoles officiels ni l'avis d'un professionnel habilité.</p>
+    </footer>
+  </div>
+
+  <!-- Modale de détail d'une leçon -->
+  <dialog id="moduleDialog" style="max-width: 840px; width: 94%; max-height: 88vh; overflow-y: auto; border-radius: 14px; border: 1px solid #cbd5e1; padding: 1.5rem;">
+    <div class="dialog-header" style="position: sticky; top: 0; background: #fff; padding-bottom: 0.6rem; border-bottom: 1px solid #e2e8f0; z-index: 5;">
+      <h3 id="dialogTitle" style="margin: 0; font-size: 1.15rem;">Détail de la leçon</h3>
+      <button id="closeDialog" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <div id="dialogBody" style="padding-top: 0.75rem;"></div>
+  </dialog>
+
+  <script>
+    (function () {
+      const PUBLIC_HEALTH_MODULES = [
+        {
+          id: "mod-1",
+          ue: "UE 1",
+          code: "UE 1 • Fondamentaux",
+          cat: "fondamentaux",
+          title: "Concepts de Santé Publique, Déterminants, Prévention & Soins de Santé Primaires",
+          summary: "Définitions OMS et Winslow, modèle de Lalonde, 4 niveaux de prévention, Charte d'Ottawa (1986), Alma-Ata (1978) et Initiative de Bamako (1987).",
+          objectives: [
+            "Opposer rigoureusement l'approche clinique individuelle et l'approche populationnelle de Santé Publique.",
+            "Analyser l'impact relatif des 4 déterminants de la santé selon le rapport Lalonde.",
+            "Classer toute intervention sanitaire selon les 4 niveaux de prévention et les 5 axes d'Ottawa.",
+            "Restituer les 8 composantes des Soins de Santé Primaires (SSP) et les principes de l'Initiative de Bamako."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Cadre conceptuel et définitions historiques</h4>
+              <ul>
+                <li><strong>Définition de la Santé (Préambule de la Constitution de l'OMS, 1946) :</strong> « La santé est un état de complet bien-être physique, mental et social, et ne consiste pas seulement en une absence de maladie ou d'infirmité. » C'est une définition positive, holistique et dynamique.</li>
+                <li><strong>Définition de la Santé Publique (C.E.A. Winslow, 1920, reprise par l'OMS) :</strong> « La science et l'art de prévenir les maladies, de prolonger la vie et d'améliorer la santé et la vitalité mentale et physique des individus, par le moyen d'une action collective concertée visant à assainir le milieu, lutter contre les maladies qui présentent une importance sociale, enseigner à l'individu les règles de l'hygiène personnelle, organiser des services médicaux et infirmiers en vue du diagnostic précoce et du traitement préventif des maladies, et mettre en œuvre des mesures sociales propres à assurer à chaque membre de la collectivité un niveau de vie compatible avec le maintien de la santé. »</li>
+              </ul>
+              <table class="lesson-table">
+                <thead>
+                  <tr><th>Critère</th><th>Médecine Clinique (Individuelle)</th><th>Santé Publique (Populationnelle)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Cible</strong></td><td>Le patient malade qui consulte</td><td>La population entière (sains, à risque, malades)</td></tr>
+                  <tr><td><strong>Diagnostic</strong></td><td>Diagnostic clinique et paraclinique individuel</td><td>Diagnostic communautaire et épidémiologique</td></tr>
+                  <tr><td><strong>Outils principaux</strong></td><td>Examen clinique, biologie, imagerie, thérapeutique</td><td>Épidémiologie, biostatistique, planification, IEC, hygiène</td></tr>
+                  <tr><td><strong>Action</strong></td><td>Curative principalement</td><td>Préventive, promotionnelle, curative et réadaptative</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Les déterminants de la santé (Modèle de Marc Lalonde, 1974)</h4>
+              <p>Le rapport Lalonde démontre que l'état de santé d'une population dépend de 4 grands champs d'influence (avec leur poids estimatif sur la mortalité évitable) :</p>
+              <ul>
+                <li><strong>Les habitudes de vie et comportements individuels (40 à 50 %) :</strong> Alimentation, sédentarité, tabagisme, consommation d'alcool, comportements sexuels, observance thérapeutique, recours aux soins.</li>
+                <li><strong>L'environnement (20 %) :</strong>
+                  <ul>
+                    <li><em>Physique :</em> Qualité de l'eau, assainissement, pollution de l'air, salubrité de l'habitat, bruit.</li>
+                    <li><em>Biologique :</em> Présence de vecteurs (anophèles, Aedes), réservoirs animaux, agents pathogènes.</li>
+                    <li><em>Socio-économique et culturel :</em> Niveau de revenu, scolarisation (notamment des mères), emploi, croyances et normes sociales.</li>
+                  </ul>
+                </li>
+                <li><strong>La biologie humaine (15 à 20 %) :</strong> Patrimoine génétique (drépanocytose, déficit en G6PD), sexe, âge, processus de vieillissement.</li>
+                <li><strong>L'organisation du système de soins (10 à 15 %) :</strong> Disponibilité, accessibilité géographique, financière et culturelle, qualité et continuité des prestations.</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. Les 4 niveaux de prévention & La Promotion de la Santé</h4>
+              <table class="lesson-table">
+                <thead>
+                  <tr><th>Niveau</th><th>Cible populationnelle</th><th>Objectif épidémiologique</th><th>Exemples concrets</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Primordiale</strong></td><td>Population générale avant exposition</td><td>Empêcher l'émergence des facteurs de risque socio-environnementaux</td><td>Interdiction de la publicité pour le tabac, pistes cyclables, lutte contre la pauvreté</td></tr>
+                  <tr><td><strong>Primaire</strong></td><td>Sujets sains exposés au risque</td><td>Réduire l'<strong>incidence</strong> (nouveaux cas)</td><td>Vaccination (PEV), distribution de MILDA, chloration de l'eau, préservatifs</td></tr>
+                  <tr><td><strong>Secondaire</strong></td><td>Malades asymptomatiques (phase infralinique)</td><td>Réduire la <strong>prévalence</strong> et la gravité par dépistage et traitement précoce</td><td>Dépistage du cancer du col (IVA/HPV), dépistage VIH, TDR paludisme, suivi de croissance</td></tr>
+                  <tr><td><strong>Tertiaire</strong></td><td>Malades avérés avec séquelles/chronicité</td><td>Limiter les complications, incapacités et rechutes</td><td>Kinésithérapie post-AVC, éducation thérapeutique du diabétique, réadaptation</td></tr>
+                </tbody>
+              </table>
+              <p><strong>Promotion de la Santé (Charte d'Ottawa, 1986) :</strong> Processus qui confère aux populations les moyens d'assurer un plus grand contrôle sur leur propre santé et d'améliorer celle-ci. Repose sur <strong>5 axes stratégiques</strong> : 1) Élaborer une politique publique saine ; 2) Créer des milieux favorables ; 3) Renforcer l'action communautaire ; 4) Acquérir des aptitudes individuelles ; 5) Réorienter les services de santé.</p>
+            </div>
+
+            <div class="dialog-section">
+              <h4>4. Soins de Santé Primaires (Alma-Ata, 1978) & Initiative de Bamako (1987)</h4>
+              <p><strong>Les 8 composantes essentielles des SSP (Alma-Ata) :</strong></p>
+              <ol>
+                <li>Éducation concernant les problèmes de santé qui se posent et les méthodes de prévention et de lutte ;</li>
+                <li>Promotion de bonnes conditions alimentaires et nutritionnelles ;</li>
+                <li>Approvisionnement suffisant en eau saine et mesures d'assainissement de base ;</li>
+                <li>Protection maternelle et infantile, y compris la planification familiale ;</li>
+                <li>Vaccination contre les grandes maladies infectieuses ;</li>
+                <li>Prévention et contrôle des endémies locales ;</li>
+                <li>Traitement des maladies et lésions courantes ;</li>
+                <li>Fourniture de médicaments essentiels (en Dénomination Commune Internationale — DCI).</li>
+              </ol>
+              <p><strong>Initiative de Bamako (1987) :</strong> Lancée pour revitaliser les SSP en Afrique subsaharienne face à la crise financière des États, elle repose sur trois piliers : la <strong>décentralisation</strong> au niveau du district sanitaire, le <strong>cofinancement</strong> (recouvrement des coûts des médicaments essentiels génériques avec fonds de solidarité pour les indigents) et la <strong>cogestion communautaire</strong> (Comités de Gestion — COGES).</p>
+              <div class="exam-alert-box"><strong>Point de vigilance examen :</strong> Ne pas confondre <em>prévention primaire</em> (agit avant l'apparition de la maladie chez un sujet sain) et <em>Soins de Santé Primaires</em> (premier niveau de contact global intégrant prévention, soins curatifs de base et promotion).</div>
+            </div>
+          `
+        },
+        {
+          id: "mod-2",
+          ue: "UE 2",
+          code: "UE 2 • Système de Santé",
+          cat: "fondamentaux",
+          title: "Pyramide Sanitaire, Paquets d'Activités & Couverture Sanitaire Universelle",
+          summary: "Architecture à 3 niveaux (District, Région, Central), PMA vs PCA, mécanisme de référence/contre-référence, financement et Cube de la CSU.",
+          objectives: [
+            "Décrire l'organisation fonctionnelle des trois niveaux de la pyramide sanitaire.",
+            "Distinguer le Paquet Minimum d'Activités (PMA) et le Paquet Complémentaire d'Activités (PCA).",
+            "Expliquer les règles d'un système efficace de référence et contre-référence.",
+            "Maîtriser les 3 dimensions de la Couverture Sanitaire Universelle (CSU) et les 6 piliers d'un système de santé selon l'OMS."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Les 6 piliers d'un système de santé (Cadre OMS)</h4>
+              <ol>
+                <li><strong>Prestation des services de santé</strong> (efficaces, sûrs, de qualité) ;</li>
+                <li><strong>Personnel de santé</strong> (compétent, en nombre suffisant, équitablement réparti) ;</li>
+                <li><strong>Système d'information sanitaire (SIS)</strong> (production et utilisation de données fiables) ;</li>
+                <li><strong>Médicaments essentiels, vaccins et technologies</strong> (accessibles et sûrs) ;</li>
+                <li><strong>Financement de la santé</strong> (mobilisation des ressources et protection financière) ;</li>
+                <li><strong>Leadership et gouvernance</strong> (politiques, régulation, redevabilité).</li>
+              </ol>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Architecture de la Pyramide Sanitaire (3 échelons)</h4>
+              <table class="lesson-table">
+                <thead>
+                  <tr><th>Niveau</th><th>Structures sanitaires</th><th>Organe administratif</th><th>Offre de soins</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Périphérique (Opérationnel)</strong></td>
+                    <td>• 1er échelon : Centres de Santé (CSR/CSU, dispensaires, maternités)<br>• 2e échelon : Hôpital Général / Hôpital de District (HD)</td>
+                    <td>Équipe Cadre de District (ECD) / Direction Départementale de la Santé</td>
+                    <td>• Centres de santé : <strong>PMA</strong><br>• Hôpital de district : <strong>PCA</strong> (chirurgie d'urgence, SONUC, médecine, pédiatrie)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Intermédiaire (Régional)</strong></td>
+                    <td>Centre Hospitalier Régional (CHR)</td>
+                    <td>Direction Régionale de la Santé (DRS)</td>
+                    <td>Soins spécialisés de 2e référence, appui technique et supervision des districts</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Central (National)</strong></td>
+                    <td>CHU, Instituts Nationaux spécialisés (INSP, Institut Pasteur, etc.)</td>
+                    <td>Cabinet du Ministre, Directions Générales et Centrales</td>
+                    <td>Soins tertiaires de haute technicité, élaboration des politiques, normes, recherche et formation</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. Contenu du PMA et du PCA</h4>
+              <ul>
+                <li><strong>Paquet Minimum d'Activités (PMA) :</strong> Ensemble intégré des activités préventives (CPN, PEV, suivi croissance), curatives (consultations externes, prise en charge PCIME, accouchements eutociques, soins infirmiers), promotionnelles (IEC, mobilisation communautaire) et de gestion offertes au niveau du centre de santé de premier contact.</li>
+                <li><strong>Paquet Complémentaire d'Activités (PCA) :</strong> Activités techniques offertes par l'hôpital de référence du district en soutien aux centres de santé : urgences médico-chirurgicales, SONUC (césarienne, transfusion), laboratoire, radiologie, hospitalisation.</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>4. Référence, Contre-référence & Couverture Sanitaire Universelle (CSU)</h4>
+              <ul>
+                <li><strong>Référence :</strong> Processus par lequel une structure de niveau inférieur oriente un patient dont l'état dépasse son plateau technique vers une structure supérieure (avec fiche de référence précisant le motif, les signes cliniques et les premiers soins administrés).</li>
+                <li><strong>Contre-référence :</strong> Retour du patient (et d'une fiche de contre-référence) vers la structure d'origine après stabilisation ou traitement, garantissant la continuité des soins et le retour d'expérience pédagogique pour l'agent périphérique.</li>
+                <li><strong>Couverture Sanitaire Universelle (CSU — Cube de l'OMS) :</strong> Vise à ce que toute personne ait accès aux services de santé dont elle a besoin sans subir de difficultés financières. Représentée par un cube à 3 dimensions :
+                  <ol>
+                    <li><em>Population couverte</em> (qui bénéficie de la couverture ?) ;</li>
+                    <li><em>Services couverts</em> (quels soins sont inclus dans le panier ?) ;</li>
+                    <li><em>Protection financière</em> (quelle proportion des coûts directs est prise en charge par la mutualisation ?).</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "mod-3",
+          ue: "UE 3",
+          code: "UE 3 • Démographie Sanitaire",
+          cat: "epidemio",
+          title: "Démographie Sanitaire, Structure des Populations & Indicateurs de Mortalité",
+          summary: "Pyramide des âges, transition démographique et épidémiologique, taux bruts, mortalité infantile détaillée et Ratio de Mortalité Maternelle (RMM).",
+          objectives: [
+            "Interpréter la forme d'une pyramide des âges et situer un pays dans la transition démographique.",
+            "Calculer avec précision les taux de natalité, fécondité, mortalité brute et accroissement naturel.",
+            "Décomposer la mortalité infantile et maîtriser les dénominateurs exacts du RMM et de la mortinatalité."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Structure de la population & Transitions</h4>
+              <ul>
+                <li><strong>Pyramide des âges :</strong> Double histogramme horizontal représentant la répartition par sexe (hommes à gauche, femmes à droite) et par classes d'âge. Une base très large et un sommet effilé caractérisent une population jeune à forte fécondité et mortalité élevée.</li>
+                <li><strong>Transition démographique (4 phases) :</strong>
+                  <ul>
+                    <li><em>Phase 1 (Régime traditionnel) :</em> Natalité élevée + Mortalité élevée → Accroissement naturel très faible.</li>
+                    <li><em>Phase 2 (Début de transition) :</em> Baisse rapide de la mortalité (grâce à l'hygiène, vaccination, antibiotiques) tandis que la natalité reste élevée → Explosion démographique.</li>
+                    <li><em>Phase 3 (Fin de transition) :</em> Baisse progressive de la natalité (scolarisation, urbanisation, PF) → Ralentissement de la croissance.</li>
+                    <li><em>Phase 4 (Régime moderne) :</em> Natalité faible + Mortalité faible → Population vieillissante, accroissement quasi nul.</li>
+                  </ul>
+                </li>
+                <li><strong>Transition épidémiologique (Abdel Omran) :</strong> Passage progressif d'un profil dominé par les maladies infectieuses, parasitaires et carentielles (MNT faibles) vers un profil dominé par les maladies chroniques non transmissibles (cardiovasculaires, cancers, diabète). Les pays en développement subissent souvent un <em>double fardeau épidémiologique</em>.</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Formules des indicateurs de natalité et mortalité générale</h4>
+              <div class="formula-box">Taux Brut de Natalité (TBN) = (Naissances vivantes de l'année / Population moyenne) × 1 000</div>
+              <div class="formula-box">Taux Global de Fécondité Générale (TGFG) = (Naissances vivantes / Femmes en âge de procréer [15-49 ans]) × 1 000</div>
+              <div class="formula-box">Taux Brut de Mortalité (TBM) = (Décès totaux de l'année / Population moyenne) × 1 000</div>
+              <div class="formula-box">Taux d'Accroissement Naturel (TAN) = TBN − TBM (divisé par 10 pour l'exprimer en %)</div>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. Indicateurs spécifiques de mortalité maternelle et infantile</h4>
+              <table class="lesson-table">
+                <thead>
+                  <tr><th>Indicateur</th><th>Numérateur</th><th>Dénominateur</th><th>Multiplicateur</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Mortalité néonatale précoce</strong></td><td>Décès d'enfants de 0 à 6 jours révolus</td><td>Naissances vivantes (NV)</td><td>× 1 000</td></tr>
+                  <tr><td><strong>Mortalité néonatale tardive</strong></td><td>Décès d'enfants de 7 à 27 jours révolus</td><td>Naissances vivantes (NV)</td><td>× 1 000</td></tr>
+                  <tr><td><strong>Mortalité néonatale globale</strong></td><td>Décès d'enfants de 0 à 27 jours révolus</td><td>Naissances vivantes (NV)</td><td>× 1 000</td></tr>
+                  <tr><td><strong>Mortalité post-néonatale</strong></td><td>Décès d'enfants de 28 jours à 11 mois révolus</td><td>Naissances vivantes (NV)</td><td>× 1 000</td></tr>
+                  <tr><td><strong>Mortalité infantile</strong></td><td>Décès d'enfants de moins de 1 an (0–11 mois)</td><td>Naissances vivantes (NV)</td><td>× 1 000</td></tr>
+                  <tr><td><strong>Mortalité infanto-juvénile</strong></td><td>Décès d'enfants de moins de 5 ans (0–4 ans)</td><td>Naissances vivantes (NV)</td><td>× 1 000</td></tr>
+                  <tr><td><strong>Taux de mortinatalité</strong></td><td>Mort-nés (≥ 28 SA ou ≥ 1 000 g)</td><td><strong>Naissances totales (NV + mort-nés)</strong></td><td>× 1 000</td></tr>
+                  <tr><td><strong>Ratio de Mortalité Maternelle (RMM)</strong></td><td>Décès maternels (grossesse ou ≤ 42 j post-partum, hors causes accidentelles)</td><td><strong>Naissances vivantes (NV)</strong></td><td><strong>× 100 000</strong></td></tr>
+                </tbody>
+              </table>
+              <div class="exam-alert-box"><strong>Piège classique :</strong> Pour le Ratio de Mortalité Maternelle (RMM), le dénominateur est le nombre de <strong>naissances vivantes</strong> (et non le nombre de femmes enceintes, souvent inconnu en routine) et le facteur multiplicatif est <strong>100 000</strong>.</div>
+            </div>
+          `
+        },
+        {
+          id: "mod-4",
+          ue: "UE 4",
+          code: "UE 4 • Épidémiologie Descriptive",
+          cat: "epidemio",
+          title: "Épidémiologie Descriptive : Mesures de Fréquence & Profils Spatio-Temporels",
+          summary: "Triade Temps-Lieu-Personne, incidence cumulée, densité d'incidence, prévalence, relation P = I × D, létalité, endémie, épidémie et pandémie.",
+          objectives: [
+            "Définir l'épidémiologie (Last) et ses trois branches (descriptive, analytique, évaluative).",
+            "Calculer et distinguer l'incidence cumulée, la densité d'incidence et la prévalence.",
+            "Expliquer mathématiquement et cliniquement l'influence de la durée de maladie sur la prévalence.",
+            "Différencier taux de mortalité spécifique et taux de létalité."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Définition et branches de l'épidémiologie</h4>
+              <p><strong>Définition (John M. Last) :</strong> Étude de la distribution et des déterminants des états de santé ou des événements liés à la santé dans des populations spécifiées, et application de cette étude au contrôle des problèmes de santé.</p>
+              <ul>
+                <li><strong>Épidémiologie descriptive :</strong> Décrit la fréquence et la répartition des phénomènes selon 3 axes : <strong>Qui ?</strong> (Personne : âge, sexe, profession), <strong>Où ?</strong> (Lieu : quartier, zone urbaine/rurale), <strong>Quand ?</strong> (Temps : tendance séculaire, saisonnalité, courbe épidémique).</li>
+                <li><strong>Épidémiologie analytique (étiologique) :</strong> Recherche les causes et facteurs de risque en comparant des groupes (cohorte, cas-témoins).</li>
+                <li><strong>Épidémiologie évaluative :</strong> Mesure l'efficacité des actions, programmes ou thérapeutiques (essais contrôlés randomisés).</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Mesures de morbidité : Incidence vs Prévalence</h4>
+              <div class="formula-box">Incidence Cumulée (IC) = Nouveaux cas apparus pendant la période t / Population à risque au début de t</div>
+              <div class="formula-box">Densité d'Incidence (DI) = Nouveaux cas apparus / Somme des personnes-temps à risque (ex. personnes-années)</div>
+              <div class="formula-box">Prévalence Instantanée (P) = Ensemble des cas existants (nouveaux + anciens) à l'instant t / Population totale à t</div>
+              <div class="formula-box">Relation fondamentale (à l'état stable) : Prévalence ≈ Incidence × Durée moyenne (P = I × D)</div>
+              <ul>
+                <li><strong>Dynamique du réservoir :</strong> L'incidence alimente la prévalence (entrées) ; la guérison et le décès la diminuent (sorties). Si un traitement prolonge la survie sans guérir (ex. trithérapie VIH, insuline), <em>D</em> augmente et <strong>la prévalence augmente</strong> même si l'incidence baisse.</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. Létalité vs Mortalité spécifique & Modes évolutifs</h4>
+              <div class="formula-box">Taux de Létalité (%) = (Décès dus à la maladie X / Nombre total de malades atteints de X) × 100</div>
+              <div class="formula-box">Taux de Mortalité Spécifique = (Décès dus à la maladie X / Population totale moyenne) × 100 000</div>
+              <ul>
+                <li><strong>Endémie :</strong> Présence habituelle et constante d'une maladie dans une région donnée (ex. paludisme en zone tropicale).</li>
+                <li><strong>Épidémie :</strong> Survenue de cas d'une maladie en excès par rapport à ce qui est habituellement attendu dans un lieu et une période donnés.</li>
+                <li><strong>Pandémie :</strong> Épidémie qui franchit les frontières internationales et touche plusieurs continents.</li>
+                <li><strong>Cas sporadiques :</strong> Cas isolés, rares et sans lien épidémiologique apparent entre eux.</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "mod-5",
+          ue: "UE 5",
+          code: "UE 5 • Épidémiologie Analytique & Dépistage",
+          cat: "epidemio",
+          title: "Schémas d'Études Analytiques, Biais & Évaluation des Tests de Dépistage",
+          summary: "Études transversales, de cohorte (Risque Relatif), cas-témoins (Odds Ratio), biais de sélection/information, facteur de confusion, Se, Sp, VPP et VPN.",
+          objectives: [
+            "Choisir le protocole d'enquête adapté selon la rareté de la maladie ou de l'exposition.",
+            "Calculer et interpréter le Risque Relatif (RR) et l'Odds Ratio (OR) à partir d'un tableau 2×2.",
+            "Identifier les 3 grandes catégories d'erreurs systématiques (biais de sélection, information, confusion).",
+            "Calculer Sensibilité, Spécificité, VPP et VPN et expliquer l'effet de la prévalence."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Tableau de contingence 2×2 et Études analytiques</h4>
+              <table class="lesson-table">
+                <thead>
+                  <tr><th>Groupe</th><th>Malades (M+)</th><th>Non-malades (M−)</th><th>Total</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Exposés (E+)</strong></td><td>a</td><td>b</td><td>a + b</td></tr>
+                  <tr><td><strong>Non-exposés (E−)</strong></td><td>c</td><td>d</td><td>c + d</td></tr>
+                  <tr><td><strong>Total</strong></td><td>a + c</td><td>b + d</td><td>N = a + b + c + d</td></tr>
+                </tbody>
+              </table>
+              <ul>
+                <li><strong>Étude de cohorte (Observationnelle longitudinale) :</strong> Part de sujets indemnes classés en Exposés (E+) et Non-exposés (E−) et suit l'apparition de la maladie. Mesure directement l'incidence et calcule le <strong>Risque Relatif (RR)</strong> :
+                  <div class="formula-box">RR = Incidence chez exposés [a / (a + b)] ÷ Incidence chez non-exposés [c / (c + d)]</div>
+                </li>
+                <li><strong>Étude cas-témoins (Rétrospective) :</strong> Part de Malades (Cas : a+c) et Non-malades (Témoins : b+d) et recherche l'exposition passée. Rapide, peu coûteuse, idéale pour les <strong>maladies rares</strong>. Calcule l'<strong>Odds Ratio (OR ou Rapport des Cotes)</strong> :
+                  <div class="formula-box">OR = (a × d) / (b × c)</div>
+                </li>
+                <li><strong>Interprétation :</strong> Si RR ou OR = 1 (pas d'association) ; &gt; 1 (association positive / facteur de risque) ; &lt; 1 (association négative / facteur protecteur), sous réserve que l'Intervalle de Confiance à 95 % (IC 95 %) n'inclue pas la valeur 1.</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Biais et Facteur de Confusion</h4>
+              <ul>
+                <li><strong>Biais de sélection :</strong> Erreur dans le recrutement ou le suivi des sujets (ex. perdus de vue différentiels, biais du travailleur sain).</li>
+                <li><strong>Biais d'information (de classement) :</strong> Erreur dans la mesure de l'exposition ou de la maladie (ex. biais de mémorisation chez les cas, défaut d'étalonnage d'un appareil).</li>
+                <li><strong>Facteur de confusion :</strong> Variable tierce liée à la fois à l'exposition étudiée et à la maladie (sans être une étape intermédiaire), qui fausse l'association observée (ex. le tabac est un facteur de confusion entre la consommation de café et le cancer du poumon).</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. Validité intrinsèque et prédictive d'un test de dépistage</h4>
+              <table class="lesson-table">
+                <thead>
+                  <tr><th>Résultat du test</th><th>Vrais Malades (Référence +)</th><th>Vrais Sains (Référence −)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Test Positif (+)</strong></td><td>Vrais Positifs (VP)</td><td>Faux Positifs (FP)</td></tr>
+                  <tr><td><strong>Test Négatif (−)</strong></td><td>Faux Négatifs (FN)</td><td>Vrais Négatifs (VN)</td></tr>
+                </tbody>
+              </table>
+              <div class="formula-box">Sensibilité (Se) = VP / (VP + FN) → Qualité intrinsèque : détecte les malades</div>
+              <div class="formula-box">Spécificité (Sp) = VN / (VN + FP) → Qualité intrinsèque : écarte les sains</div>
+              <div class="formula-box">Valeur Prédictive Positive (VPP) = VP / (VP + FP) → Probabilité d'être malade si test +</div>
+              <div class="formula-box">Valeur Prédictive Négative (VPN) = VN / (VN + FN) → Probabilité d'être sain si test −</div>
+              <div class="exam-alert-box"><strong>Règle essentielle :</strong> Se et Sp sont des caractéristiques <em>intrinsèques</em> du test (indépendantes de la prévalence). En revanche, <strong>VPP et VPN dépendent directement de la prévalence</strong> de la maladie dans la population testée : quand la prévalence diminue, la VPP chute (augmentation relative des faux positifs).</div>
+            </div>
+          `
+        },
+        {
+          id: "mod-6",
+          ue: "UE 6",
+          code: "UE 6 • Surveillance & Épidémies",
+          cat: "epidemio",
+          title: "Surveillance Épidémiologique Intégrée (SIMR) & Investigation d'Épidémie",
+          summary: "Surveillance passive, active, sentinelle, Maladies à Déclaration Obligatoire (MDO), Règlement Sanitaire International (RSI) et les 10 étapes d'investigation.",
+          objectives: [
+            "Comparer les avantages et limites des systèmes de surveillance passive, active et sentinelle.",
+            "Citer les maladies à potentiel épidémique sous surveillance immédiate (SIMR).",
+            "Appliquer méthodiquement les 10 étapes d'investigation d'une flambée épidémique.",
+            "Interpréter l'allure d'une courbe épidémique (source commune ponctuelle vs propagation interhumaine)."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Organisation de la Surveillance Épidémiologique (Stratégie SIMR)</h4>
+              <p>La <strong>Surveillance Intégrée de la Maladie et la Riposte (SIMR — OMS AFRO)</strong> est un processus continu et systématique de collecte, compilation, analyse et interprétation des données sanitaires en vue d'une action rapide (<em>information pour l'action</em>).</p>
+              <ul>
+                <li><strong>Surveillance passive :</strong> Notification hebdomadaire ou mensuelle ascendante par les formations sanitaires vers le district (simple, peu coûteuse, mais souffre de sous-notification).</li>
+                <li><strong>Surveillance active :</strong> Recherche proactive de cas sur le terrain, dans les registres hospitaliers et les communautés par les équipes sanitaires (utilisée pour les maladies en voie d'éradication comme la poliomyélite/PFA ou en période épidémique).</li>
+                <li><strong>Surveillance sentinelle :</strong> Réseau choisi d'établissements disposant de moyens diagnostiques performants pour suivre finement certaines pathologies (grippe, rotavirus, résistance aux antibiotiques).</li>
+                <li><strong>Maladies à déclaration immédiate (seuil d'alerte = 1 cas suspect) :</strong> Choléra, Fièvre Jaune, Rougeole, Méningite cérébrospinale (seuil épidémique spécifique selon population), Paralysie Flasque Aiguë (PFA/Polio), Fièvres Hémorragiques Virales (Ebola, Lassa), Charbon, Peste.</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Les 10 étapes d'investigation d'une épidémie</h4>
+              <ol>
+                <li><strong>Préparer le travail sur le terrain :</strong> Constitution de l'équipe multidisciplinaire, logistique, prélèvements, autorisations administratives.</li>
+                <li><strong>Confirmer l'existence de l'épidémie :</strong> Comparer l'incidence actuelle aux données des années antérieures (seuil d'alerte et seuil épidémique).</li>
+                <li><strong>Vérifier le diagnostic :</strong> Examen clinique des cas et confirmation biologique par le laboratoire de référence.</li>
+                <li><strong>Définir et recenser les cas :</strong> Établir une définition standardisée (<em>cas suspect, probable, confirmé</em>) et dresser la liste linéaire des cas.</li>
+                <li><strong>Réaliser l'épidémiologie descriptive (Temps, Lieu, Personne) :</strong> Tracer la <em>courbe épidémique</em> (temps), la <em>carte par points</em> (lieu) et calculer les <em>taux d'attaque spécifiques</em> par âge et sexe (personne).</li>
+                <li><strong>Formuler des hypothèses :</strong> Identifier la source probable, le mode de transmission et les expositions à risque.</li>
+                <li><strong>Tester les hypothèses :</strong> Conduire une étude analytique (cas-témoins ou cohorte rétrospective) avec calcul d'OR ou de RR.</li>
+                <li><strong>Affiner les hypothèses et mener des études complémentaires :</strong> Analyses environnementales, prélèvements d'eau ou d'aliments.</li>
+                <li><strong>Mettre en œuvre les mesures de contrôle et de prévention :</strong> Prise en charge des malades, isolement, désinfection, vaccination réactive, communication des risques (à initier dès que possible sans attendre la fin de l'enquête !).</li>
+                <li><strong>Communiquer les résultats :</strong> Rédaction du rapport d'investigation et rétro-information aux autorités et à la communauté.</li>
+              </ol>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. Lecture de la courbe épidémique</h4>
+              <ul>
+                <li><strong>Pic unique, étroit et abrupt (montée et descente rapides) :</strong> Épidémie à <em>source commune ponctuelle</em> (ex. toxi-infection alimentaire lors d'un repas). Permet d'estimer la date probable d'exposition en remontant d'une durée moyenne d'incubation à partir du pic.</li>
+                <li><strong>Pics successifs de plus en plus amples séparés par un intervalle d'incubation :</strong> <em>Transmission interhumaine propagée</em> (ex. rougeole, Ebola, grippe).</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "mod-7",
+          ue: "UE 7",
+          code: "UE 7 • Vaccination (PEV)",
+          cat: "programmes",
+          title: "Programme Élargi de Vaccination (PEV), Chaîne du Froid & Gestion des MAPI",
+          summary: "Immunité collective, calendriers vaccinaux, chaîne du froid (+2 °C à +8 °C), PCV, test d'agitation, flacons entamés, taux d'abandon et MAPI.",
+          objectives: [
+            "Expliquer le principe de l'immunité de groupe (collective) et le seuil vaccinal critique.",
+            "Calculer et croiser la couverture vaccinale et le taux d'abandon spécifique (Approche RED/ACD).",
+            "Appliquer strictement les normes de conservation des vaccins (+2 °C à +8 °C), lire la PCV et réaliser le test d'agitation.",
+            "Appliquer la politique des flacons entamés et notifier les MAPI graves."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Bases immunologiques & Indicateurs de performance (Approche ACD/RED)</h4>
+              <ul>
+                <li><strong>Immunité collective (de groupe) :</strong> Protection indirecte conférée aux sujets non immunisés lorsque la proportion de sujets vaccinés dépasse un seuil critique (ex. ~95 % pour la rougeole très contagieuse, ~80-85 % pour la polio).</li>
+              </ul>
+              <div class="formula-box">Taux de Couverture Vaccinale (%) = (Enfants de la cible ayant reçu l'antigène / Population cible totale) × 100</div>
+              <div class="formula-box">Taux d'Abandon Spécifique (Penta 1 – Penta 3) = [(Nbre Penta 1 − Nbre Penta 3) / Nbre Penta 1] × 100</div>
+              <div class="formula-box">Taux d'Abandon Global (BCG – VAR 1) = [(Nbre BCG − Nbre VAR 1) / Nbre BCG] × 100</div>
+              <table class="lesson-table">
+                <thead>
+                  <tr><th>Couverture Penta 3</th><th>Taux d'abandon (&lt; 10 % ou ≥ 10 %)</th><th>Diagnostic opérationnel (Matrice ACD)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Élevée (≥ 80 %)</strong></td><td>Faible (&lt; 10 %)</td><td><strong>Catégorie 1 :</strong> Bonne accessibilité et bonne utilisation (Performance satisfaisante)</td></tr>
+                  <tr><td><strong>Élevée (≥ 80 %)</strong></td><td>Élevé (≥ 10 %)</td><td><strong>Catégorie 2 :</strong> Bonne accessibilité mais problème d'utilisation / fidélisation</td></tr>
+                  <tr><td><strong>Faible (&lt; 80 %)</strong></td><td>Faible (&lt; 10 %)</td><td><strong>Catégorie 3 :</strong> Problème d'accessibilité géographique ou de disponibilité des séances</td></tr>
+                  <tr><td><strong>Faible (&lt; 80 %)</strong></td><td>Élevé (≥ 10 %)</td><td><strong>Catégorie 4 :</strong> Problème cumulé d'accessibilité ET d'utilisation (Zone prioritaire)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Chaîne du froid, Pastille de Contrôle (PCV) et Test d'agitation</h4>
+              <ul>
+                <li><strong>Température réglementaire au centre de santé :</strong> Maintenir tous les vaccins entre <strong>+2 °C et +8 °C</strong> (relevé manuel biquotidien matin et soir sur fiche de température + dispositif de suivi continu Fridge-tag).</li>
+                <li><strong>Rangement dans le réfrigérateur à ouverture frontale :</strong> Ne jamais mettre de vaccins dans la porte ni dans le bac à légumes (rempli de bouteilles d'eau pour stabiliser l'inertie thermique). Séparer les vaccins sensibles à la congélation des parois réfrigérantes.</li>
+                <li><strong>Sensibilité thermique :</strong>
+                  <ul>
+                    <li><em>Sensibles à la chaleur (à protéger) :</em> Vaccins vivants atténués (VPO, VAR, VAA, BCG, Rotavirus).</li>
+                    <li><em>Sensibles à la congélation (détruits à &lt; 0 °C) :</em> Vaccins adsorbés sur sels d'aluminium (Pentavalent DTC-HepB-Hib, PCV13, Td, HepB, VPI).</li>
+                  </ul>
+                </li>
+                <li><strong>Lecture de la Pastille de Contrôle du Vaccin (PCV) :</strong>
+                  <ul>
+                    <li><em>Stade 1 :</em> Carré intérieur blanc, beaucoup plus clair que le cercle → <strong>Utiliser</strong>.</li>
+                    <li><em>Stade 2 :</em> Carré intérieur légèrement grisé mais toujours plus clair que le cercle → <strong>Utiliser en priorité (FEFO)</strong>.</li>
+                    <li><em>Stade 3 :</em> Carré intérieur de même couleur que le cercle → <strong>Ne pas utiliser (jeter)</strong>.</li>
+                    <li><em>Stade 4 :</em> Carré intérieur plus foncé que le cercle → <strong>Ne pas utiliser (jeter)</strong>.</li>
+                  </ul>
+                </li>
+                <li><strong>Test d'agitation (Shake Test) :</strong> Permet de vérifier si un flacon de vaccin adsorbé (Penta, Td) a été congelé. On compare un flacon suspect avec un flacon témoin volontairement congelé puis décongelé : après agitation vigoureuse, si le flacon suspect sédimente aussi vite que le témoin congelé, le vaccin est détruit et doit être jeté.</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. Politique des flacons entamés (OMS) & MAPI</h4>
+              <ul>
+                <li><strong>Flacons liquides multi-doses conservables jusqu'à 28 jours après ouverture</strong> (VPO, Td, HepB, Pentavalent liquide, PCV13) à condition que : la date de péremption ne soit pas dépassée, le vaccin soit conservé entre +2 °C et +8 °C, la PCV soit au stade 1 ou 2, et l'asepsie du bouchon ait été respectée.</li>
+                <li><strong>Flacons lyophilisés à jeter impérativement au bout de 6 heures après reconstitution</strong> (ou à la fin de la séance) : <strong>BCG, VAR (rougeole), VAA (fièvre jaune)</strong> — risque de choc toxique staphylococcique par absence de conservateur.</li>
+                <li><strong>MAPI (Manifestation Post-Vaccinale Indésirable) :</strong> Tout incident médical survenant après une vaccination (lié au vaccin, à une erreur programmatique, à l'anxiété ou fortuit). Toute MAPI grave (hospitalisation, décès, handicap, regroupement de cas) doit être notifiée et investiguée dans les 24–48 heures.</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: "mod-8",
+          ue: "UE 8",
+          code: "UE 8 • Santé Maternelle, Infantile & Nutrition",
+          cat: "programmes",
+          title: "Santé de la Reproduction, CPN/SONU, PCIME & Prise en Charge de la Malnutrition",
+          summary: "Consultation prénatale recentrée (CPNR), GATPA, SONUB vs SONUC, modèle des 3 retards, stratégie PCIME et protocoles MAS/MAM.",
+          objectives: [
+            "Décrire les composantes de la Santé de la Reproduction et de la CPN recentrée.",
+            "Distinguer les 7 fonctions du SONUB et les 9 fonctions du SONUC.",
+            "Appliquer l'algorithme de la PCIME chez l'enfant de moins de 5 ans.",
+            "Diagnostiquer et orienter la Malnutrition Aiguë Sévère (MAS) avec ou sans complications."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Maternité à moindre risque : CPN, GATPA & SONU</h4>
+              <ul>
+                <li><strong>Consultations Prénatales Recentrées (CPNR — au moins 4 à 8 contacts OMS) :</strong> Privilégie la qualité sur la quantité : dépistage précoce des pathologies (anémie, HTA/pré-éclampsie, diabète, VIH, syphilis), TPI au Sulfadoxine-Pyriméthamine (SP) contre le paludisme dès le 2e trimestre (à partir de 13 SA, espacées d'au moins 1 mois), vaccination Td, supplémentation fer-acide folique, MILDA et plan d'accouchement préparé.</li>
+                <li><strong>GATPA (Gestion Active de la Troisième Période de l'Accouchement) :</strong> Prévient l'hémorragie du post-partum (1re cause de décès maternel) : 1) Administration d'un utérotonique (Oxytocine 10 UI IM) dans la minute suivant la naissance ; 2) Traction contrôlée du cordon avec contre-pression sus-pubienne ; 3) Massage utérin après la délivrance.</li>
+                <li><strong>Soins Obstétricaux et Néonatals d'Urgence (SONU) :</strong>
+                  <ul>
+                    <li><em>SONUB (De Base — 7 fonctions au centre de santé) :</em> 1. Antibiotiques parentéraux ; 2. Utérotoniques parentéraux ; 3. Anticonvulsivants parentéraux (Sulfate de magnésium) ; 4. Délivrance artificielle du placenta ; 5. Évacuation des produits résiduels (AMIU) ; 6. Accouchement assisté par voie basse (ventouse) ; 7. Réanimation néonatale de base (au ballon et masque).</li>
+                    <li><em>SONUC (Complets — 9 fonctions à l'hôpital de district) :</em> Les 7 fonctions du SONUB + <strong>8. Chirurgie obstétricale (Césarienne)</strong> + <strong>9. Transfusion sanguine sécurisée</strong>.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Santé de l'enfant : Stratégie PCIME (0 à 59 mois)</h4>
+              <p>La <strong>Prise en Charge Intégrée des Maladies de l'Enfant (PCIME)</strong> repose sur 3 composantes (compétences des agents, système de santé, pratiques familiales/communautaires) et suit une démarche syndromique rigoureuse :</p>
+              <ol>
+                <li><strong>Rechercher les 4 signes généraux de danger :</strong> Incapacité de boire ou de prendre le sein ; vomit tout ce qu'il consomme ; convulsions actuelles ou récentes ; enfant léthargique ou inconscient → <em>Tout signe de danger impose une classification rouge (référence urgente après première dose d'antibiotique/antipaludique et prévention de l'hypoglycémie).</em></li>
+                <li><strong>Évaluer les symptômes principaux :</strong> Toux ou difficultés respiratoires (comptage de la fréquence respiratoire sur 1 minute : seuil ≥ 50/min entre 2 et 11 mois ; ≥ 40/min entre 12 et 59 mois, tirage sous-costal), Diarrhée (déshydratation : Plan A, B ou C), Fièvre (paludisme/rougeole), Problème d'oreille.</li>
+                <li><strong>Vérifier systématiquement :</strong> État nutritionnel, anémie, statut vaccinal et statut VIH.</li>
+              </ol>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. Dépistage et prise en charge de la malnutrition aiguë (6–59 mois)</h4>
+              <table class="lesson-table">
+                <thead>
+                  <tr><th>Forme</th><th>Critères diagnostiques</th><th>Orientation & Protocole</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Malnutrition Aiguë Modérée (MAM)</strong></td>
+                    <td>PB entre 115 et &lt; 125 mm OU P/T entre −3 et &lt; −2 Z-scores, sans œdèmes</td>
+                    <td>Unité de Récupération Nutritionnelle Supplémentaire (URENAM) : farines enrichies (CSB++/Plumpy'Sup), déparasitage, éducation nutritionnelle</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Malnutrition Aiguë Sévère (MAS) SANS complication</strong></td>
+                    <td>PB &lt; 115 mm OU P/T &lt; −3 Z-scores OU œdèmes (+/++), <strong>avec bon test de l'appétit et sans signe clinique grave</strong></td>
+                    <td>Unité Ambulatoire (<strong>URENAS</strong>) : Aliment Thérapeutique Prêt à l'Emploi (ATPE / Plumpy'Nut), amoxicilline systématique, suivi hebdomadaire</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Malnutrition Aiguë Sévère (MAS) AVEC complication</strong></td>
+                    <td>Critères MAS + anorexie (test appétit négatif), œdèmes généralisés (+++), fièvre/hypothermie, déshydratation, anémie sévère, infection grave</td>
+                    <td>Hospitalisation en Unité Intensive (<strong>URENI</strong>) : Phase 1 (lait F-75, correction hypoglycémie/hypothermie/infections) → Phase de transition → Phase 2 (F-100 / ATPE)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        },
+        {
+          id: "mod-9",
+          ue: "UE 9",
+          code: "UE 9 • Hygiène du Milieu & WASH",
+          cat: "gestion",
+          title: "Eau, Assainissement, Hygiène (WASH), Déchets Biomédicaux & Lutte Antivectorielle",
+          summary: "Diagramme des 5 F du péril fécal, potabilisation de l'eau, assainissement total piloté par la communauté (ATPC), tri des DASRI et gestion intégrée des vecteurs.",
+          objectives: [
+            "Expliquer les voies de transmission du péril fécal (Diagramme des 5 F) et les barrières primaires/secondaires.",
+            "Maîtriser les procédés de traitement de l'eau et le contrôle du chlore résiduel libre.",
+            "Appliquer le code couleur international du tri à la source des déchets biomédicaux.",
+            "Décrire les méthodes de lutte antivectorielle intégrée."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Péril fécal (Diagramme de Wagner & Lanoix — les 5 F)</h4>
+              <p>Les agents pathogènes présents dans les matières fécales humaines contaminent un nouvel hôte par 5 voies principales :</p>
+              <ul>
+                <li><strong>Fluides (Eau) :</strong> Ruissellement, infiltration dans les puits non protégés.</li>
+                <li><strong>Fingers (Doigts) :</strong> Mains sales après défécation ou change d'un nourrisson.</li>
+                <li><strong>Flies (Mouches et cafards) :</strong> Transport mécanique des germes des excréta vers les plats non couverts.</li>
+                <li><strong>Fields (Champs / Sol) :</strong> Défécation à l'air libre contaminant les cultures maraîchères et les pieds nus (ankylostomiase).</li>
+                <li><strong>Food (Aliments) :</strong> Contamination lors de la préparation ou de la conservation.</li>
+              </ul>
+              <p><strong>Barrières primaires (empêchent les germes d'entrer dans l'environnement) :</strong> Utilisation de latrines hygiéniques (Assainissement Total Piloté par la Communauté — ATPC / Fin de la Défécation à l'Air Libre — FDAL) et lavage des mains au savon aux 5 moments critiques.</p>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Potabilisation de l'eau de boisson</h4>
+              <ul>
+                <li><strong>3 étapes successives en cas d'eau turbide :</strong> 1) <em>Décantation</em> (laisser reposer ou utiliser un coagulant) ; 2) <em>Filtration</em> (filtre céramique, sable ou tissu propre) ; 3) <em>Désinfection</em>.</li>
+                <li><strong>Chloration :</strong> Nécessite un temps de contact minimum de <strong>30 minutes</strong>. Le taux de <strong>Chlore Résiduel Libre (CRL)</strong> au robinet ou dans le récipient domestique doit se situer entre <strong>0,2 et 0,5 mg/L</strong> (et jusqu'à 1 mg/L en période d'épidémie de choléra).</li>
+                <li><strong>Alternatives physiques :</strong> Ébullition à gros bouillons pendant au moins 1 minute ; désinfection solaire (SODIS : bouteilles PET transparentes exposées au soleil pendant 6 heures par temps clair).</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. Gestion des Déchets Biomédicaux (DBM / DASRI)</h4>
+              <table class="lesson-table">
+                <thead>
+                  <tr><th>Catégorie de déchet</th><th>Contenant réglementaire</th><th>Filière d'élimination</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Déchets généraux (non infectieux)</strong> : papiers, emballages, restes alimentaires</td><td>Sac ou poubelle <strong>NOIRE</strong></td><td>Collecte municipale / décharge contrôlée</td></tr>
+                  <tr><td><strong>Déchets infectieux mous</strong> : compresses souillées, gants, tubulures, cotons</td><td>Sac ou poubelle <strong>JAUNE</strong> (avec symbole biohazard)</td><td>Incinération à haute température (&gt; 850 °C) ou banalisation/autoclavage</td></tr>
+                  <tr><td><strong>Objets Piquants, Coupants, Tranchants (OPCT)</strong> : aiguilles, lames, ampoules</td><td><strong>Boîte de sécurité jaune rigide</strong> imperforable (remplie au max aux 3/4)</td><td>Incinération ou fosse d'enfouissement sécurisée / encapsulation</td></tr>
+                  <tr><td><strong>Déchets anatomiques / hautement infectieux</strong> : placentas, pièces opératoires, cultures labo</td><td>Sac ou conteneur <strong>ROUGE</strong></td><td>Incinération dédiée ou fosse à placentas aménagée et sécurisée</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        },
+        {
+          id: "mod-10",
+          ue: "UE 10",
+          code: "UE 10 • Planification, Économie & IEC",
+          cat: "gestion",
+          title: "Planification Sanitaire, Économie de la Santé & Communication (IEC / CCSC)",
+          summary: "Cycle de planification, méthode de priorisation de Hanlon, objectifs SMART, cadre logique, suivi vs évaluation, efficience/équité et modèle de Prochaska.",
+          objectives: [
+            "Décrire les étapes chronologiques de la planification sanitaire opérationnelle (microplanification).",
+            "Appliquer la formule de priorisation de Hanlon et formuler un objectif SMART.",
+            "Différencier efficacité, effectivité, efficience et équité en économie de la santé.",
+            "Distinguer suivi (monitoring) et évaluation, et structurer une campagne CCSC."
+          ],
+          content: `
+            <div class="dialog-section">
+              <h4>1. Cycle de planification sanitaire & Priorisation</h4>
+              <ol>
+                <li><strong>Analyse de la situation (Diagnostic communautaire) :</strong> Collecte des données démographiques, épidémiologiques, environnementales et des ressources disponibles (analyse FFOM / SWOT).</li>
+                <li><strong>Identification et priorisation des problèmes :</strong> On utilise des grilles multicritères telles que la <strong>méthode de Hanlon</strong> :
+                  <div class="formula-box">Score de Priorité de Hanlon = (A + B) × C × D</div>
+                  Où <strong>A</strong> = Ampleur du problème (0 à 10) ; <strong>B</strong> = Gravité/Sévérité (0 à 10) ; <strong>C</strong> = Efficacité/Vulnérabilité aux interventions disponibles (0,5 à 1,5) ; <strong>D</strong> = Faisabilité PEARL (Pertinence, Économie, Acceptabilité, Ressources, Légalité — produit de facteurs binaires 0 ou 1 : un seul 0 annule le score).
+                </li>
+                <li><strong>Fixation des objectifs (Critères SMART) :</strong> <strong>S</strong>pécifique, <strong>M</strong>esurable, <strong>A</strong>tteignable/Acceptable, <strong>R</strong>éaliste, <strong>T</strong>emporellement défini.</li>
+                <li><strong>Choix des stratégies et programmation (Cadre logique) :</strong> Intrants → Activités → Extrants (Produits) → Résultats (Effets) → Impact.</li>
+                <li><strong>Mise en œuvre, Suivi et Évaluation :</strong>
+                  <ul>
+                    <li><em>Suivi (Monitoring) :</em> Processus continu et régulier vérifiant l'exécution des activités et l'utilisation des ressources conformément au plan.</li>
+                    <li><em>Évaluation :</em> Appréciation périodique (mi-parcours ou finale) mesurant l'atteinte des objectifs (pertinence, efficacité, efficience, impact, pérennité).</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+
+            <div class="dialog-section">
+              <h4>2. Notions clés d'économie de la santé</h4>
+              <ul>
+                <li><strong>Efficacité (Efficacy) :</strong> Capacité d'une intervention à produire l'effet attendu dans des conditions idéales et contrôlées (essai clinique).</li>
+                <li><strong>Effectivité (Effectiveness) :</strong> Capacité de l'intervention à produire l'effet attendu dans les conditions réelles de routine sur le terrain.</li>
+                <li><strong>Efficience (Efficiency) :</strong> Capacité à obtenir le meilleur résultat possible au moindre coût (optimisation du rapport résultats / ressources : analyses coût-efficacité, coût-utilité, coût-bénéfice).</li>
+                <li><strong>Équité :</strong> Justice distributive consistant à allouer les ressources selon les besoins sanitaires réels (différente de l'égalité stricte qui donne la même chose à chacun sans tenir compte de la vulnérabilité).</li>
+              </ul>
+            </div>
+
+            <div class="dialog-section">
+              <h4>3. De l'IEC à la Communication pour le Changement Social et Comportemental (CCSC)</h4>
+              <ul>
+                <li><strong>IEC (Information, Éducation, Communication) :</strong> Ensemble d'activités visant à informer, sensibiliser et éduquer les individus pour accroître leurs connaissances.</li>
+                <li><strong>CCSC (Communication pour le Changement Social et Comportemental) :</strong> Approche stratégique élargie qui agit à la fois sur les connaissances individuelles, les attitudes, les normes sociales communautaires et l'environnement facilitateur.</li>
+                <li><strong>Étapes du changement de comportement (Modèle transthéorique de Prochaska & DiClemente) :</strong> 1. Pré-contemplation (méconnaissance/déni) → 2. Contemplation (prise de conscience, ambivalence) → 3. Préparation (décision d'agir prochainement) → 4. Action (adoption du nouveau comportement) → 5. Maintien (consolidation durable et prévention de la rechute).</li>
+              </ul>
+            </div>
+          `
+        }
+      ];
+
+      // Banque complète de 50 exercices approfondis (5 par UE)
+      const PUBLIC_HEALTH_EXERCISES = [
+        // ================= UE 1 (Ex 1 à 5) =================
+        {
+          id: "exo-1", ue: "UE 1", type: "concept", badge: "UE 1 • Concepts fondamentaux",
+          title: "Exercice 1 : Approche clinique vs approche de Santé Publique",
+          context: "Un médecin chef de district constate que 35 % des consultations externes concernent le paludisme simple et décide, en plus des prescriptions d'ACT au dispensaire, d'organiser une campagne de distribution de moustiquaires imprégnées (MILDA), l'assainissement des gîtes larvaires et des causeries éducatives dans les villages. Quelle caractéristique majeure de la Santé Publique cette démarche illustre-t-elle ?",
+          options: [
+            "La substitution complète de la médecine curative par la médecine administrative",
+            "Le passage d'une prise en charge individuelle du malade à une action collective, préventive et globale centrée sur la population et ses déterminants",
+            "L'application exclusive de la prévention tertiaire au niveau hospitalier",
+            "La réduction des coûts par la suppression des médicaments essentiels"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Contrairement à la médecine clinique qui traite individuellement le patient qui consulte, la Santé Publique adopte une approche populationnelle et collective (définition de Winslow) combinant prévention, assainissement du milieu, éducation sanitaire et organisation des soins."
+        },
+        {
+          id: "exo-2", ue: "UE 1", type: "concept", badge: "UE 1 • Déterminants (Lalonde)",
+          title: "Exercice 2 : Hiérarchie des déterminants de la santé selon Lalonde",
+          context: "Selon le modèle conceptuel des déterminants de la santé établi par Marc Lalonde (1974), quel groupe de déterminants exerce le poids quantitatif le plus important (environ 40 à 50 %) sur la morbidité et la mortalité prématurée évitables dans une population ?",
+          options: [
+            "L'organisation et l'équipement technologique des hôpitaux tertiaires",
+            "Le patrimoine génétique et la biologie humaine",
+            "Les habitudes de vie et comportements liés à la santé (alimentation, tabac, alcool, sédentarité, pratiques à risque)",
+            "Les facteurs climatiques saisonniers"
+          ],
+          correctIndex: 2,
+          explanation: "<strong>Correction :</strong> Le rapport Lalonde a révolutionné les politiques sanitaires en montrant que le système de soins n'explique qu'environ 10 à 15 % de l'état de santé, alors que les <strong>habitudes de vie/comportements</strong> pèsent pour 40 à 50 %, l'environnement pour ~20 % et la biologie humaine pour 15 à 20 %."
+        },
+        {
+          id: "exo-3", ue: "UE 1", type: "concept", badge: "UE 1 • Niveaux de prévention",
+          title: "Exercice 3 : Classification fine des 4 niveaux de prévention",
+          context: "Dans un programme national de lutte contre le cancer du col de l'utérus, trois actions sont menées : (1) Vaccination anti-HPV des jeunes filles de 10 ans ; (2) Dépistage par inspection visuelle à l'acide acétique (IVA) chez les femmes de 30 à 49 ans asymptomatiques ; (3) Prise en charge de la douleur et réhabilitation après chirurgie d'un cancer invasif. Quelle correspondance est exacte ?",
+          options: [
+            "(1) Prévention secondaire — (2) Prévention primaire — (3) Prévention tertiaire",
+            "(1) Prévention primaire — (2) Prévention secondaire — (3) Prévention tertiaire",
+            "(1) Prévention primordiale — (2) Prévention tertiaire — (3) Prévention secondaire",
+            "(1) Prévention primaire — (2) Prévention tertiaire — (3) Prévention secondaire"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> (1) La vaccination protège des sujets sains avant toute infection = <strong>prévention primaire</strong> (réduit l'incidence). (2) Le dépistage chez des femmes asymptomatiques détecte des lésions précancéreuses débutantes = <strong>prévention secondaire</strong>. (3) La prise en charge des séquelles d'une maladie déclarée = <strong>prévention tertiaire</strong>."
+        },
+        {
+          id: "exo-4", ue: "UE 1", type: "cas", badge: "UE 1 • Soins de Santé Primaires",
+          title: "Exercice 4 : Application des principes d'Alma-Ata et de Bamako",
+          context: "Un centre de santé rural dispose d'un stock de médicaments essentiels génériques (MEG) achetés grâce à un fonds de roulement géré conjointement par l'infirmier chef de poste et un comité élu par les villageois (COGES). Une caisse d'indigence permet d'exonérer les plus pauvres. À quelle stratégie historique de santé publique ce fonctionnement renvoie-t-il directement ?",
+          options: [
+            "Le Règlement Sanitaire International (RSI, 2005)",
+            "L'Initiative de Bamako (1987) opérationnalisant les Soins de Santé Primaires d'Alma-Ata (1978)",
+            "La Charte d'Ottawa sur la promotion de la santé (1986)",
+            "La déclaration du Millénaire (OMD, 2000)"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> L'<strong>Initiative de Bamako (1987)</strong> a instauré le recouvrement des coûts des médicaments essentiels génériques couplé à la cogestion communautaire (COGES) et aux mécanismes de solidarité pour garantir la pérennité et l'accessibilité des Soins de Santé Primaires."
+        },
+        {
+          id: "exo-5", ue: "UE 1", type: "concept", badge: "UE 1 • Promotion de la santé",
+          title: "Exercice 5 : Axes stratégiques de la Charte d'Ottawa (1986)",
+          context: "Une municipalité adopte un arrêté interdisant la vente de boissons sucrées et d'aliments ultra-transformés aux abords immédiats des écoles primaires et aménage des espaces sportifs gratuits dans chaque quartier. À quel axe prioritaire de la Charte d'Ottawa pour la promotion de la santé ces mesures correspondent-elles ?",
+          options: [
+            "Réorienter les services hospitaliers vers les soins intensifs",
+            "Élaborer des politiques publiques saines et créer des milieux favorables à la santé",
+            "Développer uniquement le dépistage biologique individuel",
+            "Renforcer l'industrie pharmaceutique locale"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La Charte d'Ottawa définit 5 axes dont l'élaboration de <strong>politiques publiques saines</strong> (réglementation protectrice) et la <strong>création de milieux favorables</strong> (environnements physiques et sociaux facilitant les choix sains)."
+        },
+
+        // ================= UE 2 (Ex 6 à 10) =================
+        {
+          id: "exo-6", ue: "UE 2", type: "concept", badge: "UE 2 • Pyramide sanitaire",
+          title: "Exercice 6 : Organisation de la pyramide sanitaire et offres de soins",
+          context: "Dans un système de santé structuré en pyramide à trois niveaux, quelle association entre structure sanitaire et paquet d'activités est exacte ?",
+          options: [
+            "Centre de santé de premier contact → Paquet Complémentaire d'Activités (PCA) ; Hôpital de district → Soins tertiaires",
+            "Centre de santé de premier contact → Paquet Minimum d'Activités (PMA) ; Hôpital de district → Paquet Complémentaire d'Activités (PCA)",
+            "Centre Hospitalier Régional (CHR) → Paquet Minimum d'Activités (PMA) ; CHU → Paquet Complémentaire d'Activités (PCA)",
+            "Ministère de la Santé → Paquet Minimum d'Activités (PMA) ; Dispensaire → Soins tertiaires"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Au niveau périphérique (district sanitaire), le premier échelon (centres de santé/dispensaires) délivre le <strong>PMA</strong>, tandis que le second échelon (hôpital de référence du district) délivre le <strong>PCA</strong> (chirurgie d'urgence, SONUC, hospitalisation)."
+        },
+        {
+          id: "exo-7", ue: "UE 2", type: "cas", badge: "UE 2 • Référence / Contre-référence",
+          title: "Exercice 7 : Dysfonctionnement du système de référence et contre-référence",
+          context: "Une sage-femme d'un centre de santé rural évacue en urgence une gestante présentant une pré-éclampsie sévère vers l'hôpital de district avec une fiche de liaison complète. Après césarienne et stabilisation, la patiente rentre chez elle sans aucun document médical de sortie destiné au centre de santé d'origine. Quel maillon du système a fait défaut ?",
+          options: [
+            "La référence primaire",
+            "La contre-référence, indispensable pour assurer la continuité du suivi post-natal et la rétro-information pédagogique",
+            "La surveillance sentinelle",
+            "La microplanification budgétaire"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La <strong>contre-référence</strong> est le retour d'information écrit de la structure de référence vers la structure d'origine. Son absence compromet le suivi post-opératoire/post-partum de proximité et prive l'agent périphérique d'un retour sur la pertinence de sa prise en charge initiale."
+        },
+        {
+          id: "exo-8", ue: "UE 2", type: "concept", badge: "UE 2 • Couverture Sanitaire Universelle",
+          title: "Exercice 8 : Les trois dimensions du Cube de la CSU (OMS)",
+          context: "Un gouvernement décide d'étendre son régime d'assurance maladie universelle aux travailleurs du secteur informel rural, d'ajouter la prise en charge du diabète et de l'hypertension au panier de soins, et de réduire le ticket modérateur payé par le patient de 30 % à 10 %. Quelles dimensions du cube de la Couverture Sanitaire Universelle (CSU) sont ainsi renforcées ?",
+          options: [
+            "Uniquement la gouvernance hospitalière",
+            "Simultanément les 3 dimensions : l'extension de la population couverte, l'élargissement des services couverts et l'amélioration de la protection financière",
+            "Uniquement la surveillance épidémiologique et la chaîne du froid",
+            "Uniquement le financement extérieur par les bailleurs"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Les 3 axes du cube de la CSU de l'OMS sont : 1) <em>Qui est couvert</em> (travailleurs informels), 2) <em>Quels services sont couverts</em> (ajout diabète/HTA), et 3) <em>Quelle part des coûts est prise en charge</em> (baisse du reste à charge de 30 % à 10 %)."
+        },
+        {
+          id: "exo-9", ue: "UE 2", type: "concept", badge: "UE 2 • Piliers du système de santé",
+          title: "Exercice 9 : Les 6 piliers d'un système de santé (OMS)",
+          context: "Dans un district sanitaire, les médicaments essentiels sont disponibles et les infirmiers sont bien formés, mais les registres de consultation ne sont jamais compilés ni analysés pour orienter les décisions. Quel pilier fondamental du système de santé selon l'OMS est défaillant ?",
+          options: [
+            "Le Système d'Information Sanitaire (SIS)",
+            "L'approvisionnement en technologies médicales",
+            "La prestation des soins tertiaires",
+            "La lutte antivectorielle"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong> Le <strong>Système d'Information Sanitaire (SIS)</strong> est l'un des 6 piliers de l'OMS ; il assure la collecte, l'analyse, la diffusion et l'utilisation des données fiables pour le pilotage des politiques et des services de santé."
+        },
+        {
+          id: "exo-10", ue: "UE 2", type: "cas", badge: "UE 2 • District Sanitaire",
+          title: "Exercice 10 : Rôle de l'Équipe Cadre de District (ECD)",
+          context: "Pourquoi le District Sanitaire est-il considéré par l'OMS comme l'unité opérationnelle de base idéale pour la mise en œuvre des Soins de Santé Primaires ?",
+          options: [
+            "Parce qu'il remplace totalement le Ministère de la Santé dans la définition des lois nationales",
+            "Parce qu'il est suffisamment proche des communautés pour comprendre leurs besoins et suffisamment structuré (centres de santé + hôpital de référence) pour gérer les ressources et assurer la continuité des soins",
+            "Parce qu'il ne gère que les campagnes de vaccination internationales",
+            "Parce qu'il fonctionne sans budget ni personnel qualifié"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Le district sanitaire constitue le point de rencontre entre la planification nationale (descendante) et la participation communautaire (ascendante), offrant une autonomie de gestion opérationnelle autour d'un réseau de centres de santé appuyés par un hôpital de première référence."
+        },
+
+        // ================= UE 3 (Ex 11 à 15) =================
+        {
+          id: "exo-11", ue: "UE 3", type: "calcul", badge: "UE 3 • Calcul démographique",
+          title: "Exercice 11 : Taux Brut de Natalité, Mortalité et Accroissement Naturel",
+          context: "Une commune de 80 000 habitants (population moyenne annuelle) enregistre au cours de l'année 2 880 naissances vivantes et 720 décès toutes causes confondues. Calculez le Taux Brut de Natalité (TBN), le Taux Brut de Mortalité (TBM) et le Taux d'Accroissement Naturel (TAN) en pourcentage.",
+          options: [
+            "TBN = 36 ‰ ; TBM = 9 ‰ ; TAN = +2,7 %",
+            "TBN = 28,8 ‰ ; TBM = 7,2 ‰ ; TAN = +2,16 %",
+            "TBN = 36 % ; TBM = 9 % ; TAN = +27 %",
+            "TBN = 3,6 ‰ ; TBM = 0,9 ‰ ; TAN = +0,27 %"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong><br>• <strong>TBN</strong> = (2 880 / 80 000) × 1 000 = <strong>36 ‰</strong>.<br>• <strong>TBM</strong> = (720 / 80 000) × 1 000 = <strong>9 ‰</strong>.<br>• <strong>TAN</strong> = TBN − TBM = 36 ‰ − 9 ‰ = 27 ‰ = <strong>+2,7 %</strong> par an."
+        },
+        {
+          id: "exo-12", ue: "UE 3", type: "calcul", badge: "UE 3 • Mortalité infantile",
+          title: "Exercice 12 : Décomposition de la mortalité infantile",
+          context: "Dans un département sanitaire ayant enregistré 10 000 naissances vivantes durant l'année, on dénombre : 110 décès d'enfants âgés de 0 à 6 jours, 40 décès d'enfants âgés de 7 à 27 jours, et 250 décès d'enfants âgés de 28 jours à 11 mois révolus. Quel est le taux de mortalité néonatale et le taux de mortalité infantile globale ?",
+          options: [
+            "Mortalité néonatale = 11 ‰ ; Mortalité infantile = 25 ‰",
+            "Mortalité néonatale = 15 ‰ ; Mortalité infantile = 40 ‰",
+            "Mortalité néonatale = 40 ‰ ; Mortalité infantile = 15 ‰",
+            "Mortalité néonatale = 15 % ; Mortalité infantile = 40 %"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong><br>• <strong>Mortalité néonatale (0–27 jours)</strong> = néonatale précoce (110) + néonatale tardive (40) = 150 décès → (150 / 10 000) × 1 000 = <strong>15 ‰ NV</strong>.<br>• <strong>Mortalité infantile (0–11 mois)</strong> = néonatale (150) + post-néonatale (250) = 400 décès → (400 / 10 000) × 1 000 = <strong>40 ‰ NV</strong>."
+        },
+        {
+          id: "exo-13", ue: "UE 3", type: "calcul", badge: "UE 3 • Mortalité maternelle & Mortinatalité",
+          title: "Exercice 13 : Ratio de Mortalité Maternelle (RMM) et Taux de Mortinatalité",
+          context: "Une région enregistre sur une année 24 500 naissances vivantes, 500 mort-nés, 49 décès maternels liés à des complications obstétricales et 4 décès de femmes enceintes dus à un accident de la voie publique. Calculez le Ratio de Mortalité Maternelle (RMM) et le taux de mortinatalité.",
+          options: [
+            "RMM = 200 pour 100 000 NV ; Taux de mortinatalité = 20 ‰ naissances totales",
+            "RMM = 216,3 pour 100 000 NV ; Taux de mortinatalité = 20,4 ‰ NV",
+            "RMM = 196 pour 100 000 naissances totales ; Taux de mortinatalité = 20 ‰",
+            "RMM = 20 pour 100 000 NV ; Taux de mortinatalité = 2 ‰"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong><br>1. <strong>RMM :</strong> On exclut les décès accidentels/fortuits (4) et on rapporte les 49 décès maternels aux <em>naissances vivantes</em> (24 500) : (49 / 24 500) × 100 000 = <strong>200 pour 100 000 NV</strong>.<br>2. <strong>Taux de mortinatalité :</strong> Le dénominateur est l'ensemble des <em>naissances totales</em> (24 500 NV + 500 mort-nés = 25 000) : (500 / 25 000) × 1 000 = <strong>20 ‰ naissances totales</strong>."
+        },
+        {
+          id: "exo-14", ue: "UE 3", type: "concept", badge: "UE 3 • Transition démographique",
+          title: "Exercice 14 : Analyse des phases de la transition démographique",
+          context: "Un pays présente depuis 15 ans un Taux Brut de Mortalité qui a chuté de 22 ‰ à 8 ‰ grâce aux programmes de vaccination et d'assainissement, tandis que son Taux Brut de Natalité demeure élevé à 38 ‰. À quelle phase de la transition démographique ce pays se situe-t-il et quelle en est la conséquence démographique immédiate ?",
+          options: [
+            "Phase 1 (régime traditionnel) : stagnation de la population",
+            "Phase 2 (début de transition) : accélération forte de l'accroissement naturel (+3,0 %/an) et rajeunissement de la pyramide des âges",
+            "Phase 4 (régime moderne) : vieillissement accéléré et déclin démographique",
+            "Phase 3 : équilibre parfait entre naissances et décès"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> En <strong>Phase 2</strong>, la mortalité baisse rapidement avant que la fécondité ne s'ajuste, créant un écart maximal entre natalité et mortalité (38 − 8 = 30 ‰ = +3 %/an), entraînant un doublement rapide de la population."
+        },
+        {
+          id: "exo-15", ue: "UE 3", type: "concept", badge: "UE 3 • Interprétation sanitaire",
+          title: "Exercice 15 : Signification sanitaire des composantes de la mortalité infantile",
+          context: "Dans un district, la mortalité infantile est de 55 ‰ NV, dont 42 ‰ surviennent durant la période post-néonatale (entre le 28e jour et le 11e mois) et seulement 13 ‰ durant la période néonatale. Quels déterminants prioritaires cette répartition met-elle en évidence ?",
+          options: [
+            "Uniquement des anomalies chromosomiques congénitales",
+            "La prépondérance des facteurs environnementaux et socio-économiques post-nataux (infections respiratoires, diarrhées, paludisme, malnutrition, défaut de vaccination)",
+            "Un excès d'accouchements par césarienne programmée",
+            "Le vieillissement de la population générale"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Alors que la mortalité néonatale précoce reflète surtout le suivi de grossesse et la qualité de l'accouchement, une mortalité <strong>post-néonatale élevée</strong> traduit directement le poids des facteurs environnementaux, nutritionnels et infectieux de la petite enfance."
+        },
+
+        // ================= UE 4 (Ex 16 à 20) =================
+        {
+          id: "exo-16", ue: "UE 4", type: "calcul", badge: "UE 4 • Incidence & Prévalence",
+          title: "Exercice 16 : Calcul de la prévalence instantanée et de l'incidence cumulée",
+          context: "Au 1er janvier, dans une ville de 40 000 habitants, 400 personnes sont atteintes d'une maladie chronique X. Entre le 1er janvier et le 31 décembre, 100 nouveaux cas de maladie X sont diagnostiqués, tandis que 20 malades décèdent et 30 guérissent. Calculez : (a) l'incidence cumulée annuelle pour 1 000 personnes à risque, et (b) la prévalence au 31 décembre pour 1 000 habitants (en supposant la population totale constante à 40 000).",
+          options: [
+            "Incidence = 2,53 ‰ ; Prévalence au 31 déc. = 11,25 ‰",
+            "Incidence = 10,0 ‰ ; Prévalence au 31 déc. = 12,5 ‰",
+            "Incidence = 12,5 ‰ ; Prévalence au 31 déc. = 2,5 ‰",
+            "Incidence = 2,53 ‰ ; Prévalence au 31 déc. = 12,5 ‰"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong><br>• <strong>Population à risque au 1er janvier :</strong> 40 000 − 400 (déjà malades) = 39 600 personnes.<br>• <strong>Incidence cumulée :</strong> (100 nouveaux cas / 39 600) × 1 000 = <strong>2,53 ‰</strong>.<br>• <strong>Cas existants au 31 décembre :</strong> 400 (initiaux) + 100 (nouveaux) − 20 (décès) − 30 (guéris) = 450 cas.<br>• <strong>Prévalence au 31 décembre :</strong> (450 / 40 000) × 1 000 = <strong>11,25 ‰</strong>."
+        },
+        {
+          id: "exo-17", ue: "UE 4", type: "calcul", badge: "UE 4 • Densité d'incidence",
+          title: "Exercice 17 : Calcul de la densité d'incidence (Taux d'incidence en personnes-temps)",
+          context: "Une cohorte ouverte suit 5 sujets sains pour l'apparition d'une infection : le sujet A est suivi 2 ans sans maladie ; le sujet B développe la maladie au bout de 1 an ; le sujet C est suivi 4 ans sans maladie ; le sujet D développe la maladie au bout de 2 ans ; le sujet E est perdu de vue indemne après 1 an. Quelle est la densité d'incidence de cette infection ?",
+          options: [
+            "40 cas pour 100 personnes-années",
+            "20 cas pour 100 personnes-années (2 cas pour 10 personnes-années)",
+            "10 cas pour 100 personnes-années",
+            "50 cas pour 100 personnes-années"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong><br>• <strong>Nombre de nouveaux cas :</strong> 2 (sujets B et D).<br>• <strong>Somme des personnes-années à risque :</strong> 2 (A) + 1 (B) + 4 (C) + 2 (D) + 1 (E) = <strong>10 personnes-années</strong>.<br>• <strong>Densité d'incidence :</strong> 2 / 10 = 0,20 cas par personne-année, soit <strong>20 cas pour 100 personnes-années</strong>."
+        },
+        {
+          id: "exo-18", ue: "UE 4", type: "calcul", badge: "UE 4 • Relation P = I × D",
+          title: "Exercice 18 : Application de la relation Prévalence = Incidence × Durée",
+          context: "Dans une population à l'état d'équilibre, l'incidence d'une pathologie chronique est de 4 nouveaux cas pour 1 000 habitants par an, et la durée moyenne d'évolution de la maladie avant guérison ou décès est de 5 ans. Quelle est la prévalence estimée de cette pathologie dans la population ?",
+          options: [
+            "0,8 % (8 pour 1 000)",
+            "2,0 % (20 pour 1 000)",
+            "0,9 % (9 pour 1 000)",
+            "4,5 % (45 pour 1 000)"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> D'après la formule <strong>P ≈ I × D</strong> (lorsque P est faible, &lt; 10 %) : P ≈ (4 / 1 000 par an) × 5 ans = 20 / 1 000 = <strong>2,0 %</strong>."
+        },
+        {
+          id: "exo-19", ue: "UE 4", type: "calcul", badge: "UE 4 • Létalité vs Mortalité",
+          title: "Exercice 19 : Distinction entre Létalité et Mortalité Spécifique",
+          context: "Dans une province de 200 000 habitants, une épidémie de méningite à méningocoque touche 400 personnes et provoque 40 décès. Calculez le taux de létalité et le taux de mortalité spécifique par méningite.",
+          options: [
+            "Létalité = 10 % ; Mortalité spécifique = 20 pour 100 000 habitants",
+            "Létalité = 0,02 % ; Mortalité spécifique = 10 %",
+            "Létalité = 20 % ; Mortalité spécifique = 10 pour 100 000 habitants",
+            "Létalité = 10 % ; Mortalité spécifique = 200 pour 100 000 habitants"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong><br>• <strong>Taux de létalité (gravité chez les malades) :</strong> (40 décès / 400 malades) × 100 = <strong>10 %</strong>.<br>• <strong>Taux de mortalité spécifique (poids dans la population totale) :</strong> (40 décès / 200 000 habitants) × 100 000 = <strong>20 décès pour 100 000 habitants</strong>."
+        },
+        {
+          id: "exo-20", ue: "UE 4", type: "concept", badge: "UE 4 • Profils épidémiologiques",
+          title: "Exercice 20 : Qualification d'un phénomène épidémiologique",
+          context: "Le paludisme sévit toute l'année avec un pic saisonnier prévisible pendant la saison des pluies dans une région tropicale, tandis que 45 cas de fièvre jaune (habituellement absente) surviennent brutalement en 3 semaines dans deux sous-préfectures voisines. Comment qualifie-t-on respectivement ces deux situations ?",
+          options: [
+            "Paludisme = pandémie ; Fièvre jaune = cas sporadiques",
+            "Paludisme = endémie (ou holo/hyperendémie saisonnière) ; Fièvre jaune = épidémie (flambée épidémique)",
+            "Paludisme = épidémie ; Fièvre jaune = endémie",
+            "Paludisme = cas sporadiques ; Fièvre jaune = pandémie"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La présence habituelle et permanente d'une maladie dans une zone définie est une <strong>endémie</strong>, alors que l'apparition brutale de cas en excès au-dessus du niveau attendu constitue une <strong>épidémie</strong>."
+        },
+
+        // ================= UE 5 (Ex 21 à 25) =================
+        {
+          id: "exo-21", ue: "UE 5", type: "calcul", badge: "UE 5 • Étude Cas-Témoins (OR)",
+          title: "Exercice 21 : Calcul et interprétation de l'Odds Ratio (OR)",
+          context: "Pour étudier l'association entre une maladie hépatique rare et la consommation d'une plante médicinale traditionnelle, on mène une étude cas-témoins incluant 100 malades (cas) et 200 sujets sains (témoins). Parmi les 100 cas, 60 ont consommé la plante ; parmi les 200 témoins, 40 l'ont consommée. Calculez l'Odds Ratio (OR).",
+          options: [
+            "OR = 3,0",
+            "OR = 6,0",
+            "OR = 1,5",
+            "OR = 0,17"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Tableau 2×2 :<br>• Exposés : Cas (a) = 60 ; Témoins (b) = 40.<br>• Non-exposés : Cas (c) = 100 − 60 = 40 ; Témoins (d) = 200 − 40 = 160.<br>• <strong>OR = (a × d) / (b × c)</strong> = (60 × 160) / (40 × 40) = 9 600 / 1 600 = <strong>6,0</strong>. La cote d'exposition est 6 fois plus élevée chez les malades."
+        },
+        {
+          id: "exo-22", ue: "UE 5", type: "calcul", badge: "UE 5 • Étude de Cohorte (RR)",
+          title: "Exercice 22 : Calcul du Risque Relatif (RR) et de la Fraction Étiologique",
+          context: "Une étude de cohorte suit pendant 5 ans 500 travailleurs exposés à des solvants chimiques et 1 000 travailleurs non exposés. À l'issue du suivi, 50 cas de neuropathie périphérique sont apparus chez les exposés contre 20 cas chez les non-exposés. Quel est le Risque Relatif (RR) ?",
+          options: [
+            "RR = 2,5",
+            "RR = 5,0 (Incidence exposés = 10 % ; Incidence non-exposés = 2 %)",
+            "RR = 0,20",
+            "RR = 10,0"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong><br>• <strong>Incidence chez les exposés (Ie) :</strong> 50 / 500 = 0,10 (10 %).<br>• <strong>Incidence chez les non-exposés (Ine) :</strong> 20 / 1 000 = 0,02 (2 %).<br>• <strong>RR = Ie / Ine</strong> = 0,10 / 0,02 = <strong>5,0</strong>."
+        },
+        {
+          id: "exo-23", ue: "UE 5", type: "calcul", badge: "UE 5 • Validité d'un test",
+          title: "Exercice 23 : Calcul complet de Sensibilité, Spécificité, VPP et VPN",
+          context: "Un test diagnostique rapide (TDR) est évalué sur 500 patients suspects : 200 sont réellement malades (gold standard +) et 300 sont sains (gold standard −). Le TDR est positif chez 190 des 200 vrais malades, et négatif chez 270 des 300 sujets sains. Quelles sont respectivement la Sensibilité, la Spécificité et la Valeur Prédictive Positive (VPP) ?",
+          options: [
+            "Se = 95 % ; Sp = 90 % ; VPP = 86,4 %",
+            "Se = 90 % ; Sp = 95 % ; VPP = 95 %",
+            "Se = 95 % ; Sp = 90 % ; VPP = 96,4 %",
+            "Se = 86,4 % ; Sp = 96,4 % ; VPP = 95 %"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong><br>• VP = 190 | FN = 200 − 190 = 10.<br>• VN = 270 | FP = 300 − 270 = 30.<br>• <strong>Sensibilité</strong> = 190 / 200 = <strong>95 %</strong>.<br>• <strong>Spécificité</strong> = 270 / 300 = <strong>90 %</strong>.<br>• <strong>VPP</strong> = VP / (VP + FP) = 190 / (190 + 30) = 190 / 220 = <strong>86,36 % (86,4 %)</strong>."
+        },
+        {
+          id: "exo-24", ue: "UE 5", type: "concept", badge: "UE 5 • Biais & Confusion",
+          title: "Exercice 24 : Identification d'un biais de sélection (Biais de Berkson / Travailleur sain)",
+          context: "Une enquête compare le taux de mortalité cardiovasculaire des ouvriers actifs d'une usine sidérurgique à celui de la population générale du même âge et conclut que le travail en usine protège le cœur (RR = 0,65). Quel biais méthodologique classique explique ce résultat trompeur ?",
+          options: [
+            "Le biais du travailleur sain (Healthy Worker Effect) : les personnes gravement malades ou handicapées sont exclues à l'embauche ou quittent l'emploi",
+            "Le biais d'attrition par perte de vue",
+            "Le biais de publication",
+            "L'effet placebo"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong> Le <strong>biais du travailleur sain</strong> est un biais de sélection classique en épidémiologie professionnelle : la population active est nécessairement en meilleure santé initiale que la population générale qui inclut les personnes inaptes au travail."
+        },
+        {
+          id: "exo-25", ue: "UE 5", type: "concept", badge: "UE 5 • Stratégie de dépistage",
+          title: "Exercice 25 : Choix entre Sensibilité et Spécificité selon l'objectif sanitaire",
+          context: "Pour sécuriser les poches de sang collectées en transfusion sanguine vis-à-vis du VIH et des hépatites virales, quelle qualité intrinsèque doit impérativement être maximale (proche de 100 %) pour le test de dépistage de première intention ?",
+          options: [
+            "La Spécificité, afin d'éviter de jeter des poches de sang saines",
+            "La Sensibilité, afin d'éliminer tout risque de Faux Négatif (ne laisser passer aucune poche infectée)",
+            "La Valeur Prédictive Positive uniquement",
+            "La durée de conservation des réactifs"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> En sécurité transfusionnelle, un faux négatif aurait des conséquences dramatiques (contamination du receveur). On exige donc une <strong>sensibilité maximale</strong> (quitte à accepter quelques faux positifs qui seront écartés ou retestés)."
+        },
+
+        // ================= UE 6 (Ex 26 à 30) =================
+        {
+          id: "exo-26", ue: "UE 6", type: "concept", badge: "UE 6 • Modes de surveillance",
+          title: "Exercice 26 : Surveillance passive, active et sentinelle",
+          context: "Dans le cadre de la certification de l'éradication de la poliomyélite, l'équipe cadre de district effectue chaque semaine une visite systématique dans les services de pédiatrie, neurologie et chez les tradipraticiens pour rechercher tout enfant de moins de 15 ans présentant une Paralysie Flasque Aiguë (PFA). De quel type de surveillance s'agit-il ?",
+          options: [
+            "Surveillance passive de routine",
+            "Surveillance active",
+            "Surveillance syndromique automatisée",
+            "Enquête transversale ponctuelle"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Lorsque l'équipe sanitaire va activement au-devant des sources d'information pour rechercher les cas manqués par la notification de routine, il s'agit de <strong>surveillance active</strong>."
+        },
+        {
+          id: "exo-27", ue: "UE 6", type: "cas", badge: "UE 6 • Courbe épidémique",
+          title: "Exercice 27 : Interprétation d'une courbe épidémique en investigation",
+          context: "Lors d'une investigation d'intoxication alimentaire, la courbe épidémique montre une montée extrêmement brutale des cas le mardi entre 14 h et 18 h, suivie d'une décroissance rapide jusqu'à zéro le mercredi matin, sans aucun cas secondaire les jours suivants. Que révèle cette allure de courbe ?",
+          options: [
+            "Une transmission interhumaine propagée par voie respiratoire",
+            "Une exposition à une source commune ponctuelle (contamination unique sur un intervalle de temps très bref)",
+            "Une endémie chronique stable",
+            "Une exposition continue sur plusieurs mois"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Une courbe unimodale étroite avec ascension rapide et décroissance régulière sans vagues secondaires signe une <strong>source commune ponctuelle</strong> (tous les malades ont été exposés au même moment)."
+        },
+        {
+          id: "exo-28", ue: "UE 6", type: "concept", badge: "UE 6 • Étapes d'investigation",
+          title: "Exercice 28 : Chronologie de l'investigation d'une flambée épidémique",
+          context: "Après avoir confirmé l'existence d'une épidémie et vérifié le diagnostic biologique, quelle étape méthodologique doit être réalisée AVANT de formuler et tester des hypothèses étiologiques ?",
+          options: [
+            "Rédiger le rapport final de clôture",
+            "Établir une définition standardisée des cas (suspect, probable, confirmé), recenser les cas et réaliser l'épidémiologie descriptive (Temps, Lieu, Personne)",
+            "Lancer une étude cas-témoins à l'aveugle sans connaître les caractéristiques des malades",
+            "Attendre la fin naturelle de l'épidémie"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> L'épidémiologie descriptive (<em>Temps, Lieu, Personne</em> à partir d'une définition de cas claire) est le préalable indispensable qui génère les indices permettant de formuler des hypothèses plausibles."
+        },
+        {
+          id: "exo-29", ue: "UE 6", type: "cas", badge: "UE 6 • Seuil d'alerte SIMR",
+          title: "Exercice 29 : Maladies à déclaration immédiate (SIMR / RSI)",
+          context: "Un infirmier de dispensaire reçoit un patient adulte présentant une fièvre brutale, un ictère franc et des vomissements noirâtres (hématémèse) non vacciné contre la fièvre jaune. Combien de cas suspects faut-il attendre avant de déclencher l'alerte immédiate au district sanitaire ?",
+          options: [
+            "5 cas confirmés en moins d'une semaine",
+            "Un seul cas suspect (seuil d'alerte = 1 cas suspect de fièvre jaune)",
+            "15 cas pour 100 000 habitants",
+            "Attendre le rapport mensuel d'activités (RMA)"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Dans le guide SIMR, la fièvre jaune, le choléra, la rougeole, la PFA et les fièvres hémorragiques virales ont un <strong>seuil d'alerte fixé à 1 cas suspect</strong>, imposant une notification immédiate et un prélèvement biologique."
+        },
+        {
+          id: "exo-30", ue: "UE 6", type: "calcul", badge: "UE 6 • Taux d'attaque spécifique",
+          title: "Exercice 30 : Calcul du taux d'attaque par tranche d'âge",
+          context: "Dans un village de 2 500 habitants touché par une épidémie de rougeole, on recense 150 cas au total, dont 90 cas chez les 600 enfants âgés de moins de 5 ans. Quel est le taux d'attaque spécifique chez les enfants de moins de 5 ans ?",
+          options: [
+            "6,0 %",
+            "15,0 %",
+            "60,0 %",
+            "3,6 %"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Le taux d'attaque spécifique dans un sous-groupe rapporte les cas de ce sous-groupe à l'effectif total de ce même sous-groupe : (90 / 600) × 100 = <strong>15,0 %</strong>."
+        },
+
+        // ================= UE 7 (Ex 31 à 35) =================
+        {
+          id: "exo-31", ue: "UE 7", type: "calcul", badge: "UE 7 • Matrice ACD / RED",
+          title: "Exercice 31 : Diagnostic de performance vaccinale (Couverture et Abandon)",
+          context: "Une aire de santé a une cible annuelle de 1 200 nourrissons (0-11 mois). En fin d'année, le registre affiche 1 080 doses de Penta 1 administrées et 990 doses de Penta 3. Quelle est la couverture en Penta 3, le taux d'abandon Penta 1–Penta 3 et la catégorie ACD correspondante ?",
+          options: [
+            "Couverture Penta 3 = 82,5 % ; Abandon = 8,33 % → Catégorie 1 (Bonne accessibilité et bonne utilisation)",
+            "Couverture Penta 3 = 90 % ; Abandon = 12,5 % → Catégorie 2 (Problème d'utilisation)",
+            "Couverture Penta 3 = 75 % ; Abandon = 8,33 % → Catégorie 3 (Problème d'accessibilité)",
+            "Couverture Penta 3 = 82,5 % ; Abandon = 15 % → Catégorie 4"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong><br>• <strong>Couverture Penta 3 :</strong> (990 / 1 200) × 100 = <strong>82,5 %</strong> (≥ 80 %, élevée).<br>• <strong>Taux d'abandon (Penta 1 − Penta 3) :</strong> [(1 080 − 990) / 1 080] × 100 = (90 / 1 080) × 100 = <strong>8,33 %</strong> (&lt; 10 %, faible).<br>• Couverture ≥ 80 % et abandon &lt; 10 % = <strong>Catégorie 1</strong>."
+        },
+        {
+          id: "exo-32", ue: "UE 7", type: "cas", badge: "UE 7 • Flacons entamés",
+          title: "Exercice 32 : Politique des flacons entamés en séance de vaccination",
+          context: "À la fin d'une séance de vaccination fixe au centre de santé, il reste des doses non utilisées dans quatre flacons ouverts le matin même : (A) BCG reconstitué ; (B) Pentavalent liquide ; (C) VAR (rougeole) reconstitué ; (D) Vaccin antitétanique (Td). La chaîne du froid (+2 °C à +8 °C) et l'asepsie ont été parfaitement respectées. Quels flacons doivent être jetés immédiatement ?",
+          options: [
+            "Tous les quatre flacons sans exception",
+            "Uniquement les vaccins lyophilisés reconstitués (A : BCG et C : VAR), qui doivent être jetés au bout de 6 heures maximum",
+            "Uniquement le Pentavalent et le Td",
+            "Aucun, les quatre flacons se conservent 28 jours"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Les vaccins lyophilisés sans conservateur (<strong>BCG, VAR, VAA</strong>) doivent impérativement être jetés <strong>6 heures après reconstitution</strong> (ou en fin de séance) en raison du risque de contamination bactérienne mortelle. Les flacons liquides multi-doses (Penta, Td, VPO, HepB, PCV13) peuvent être conservés jusqu'à 28 jours si les conditions OMS sont réunies."
+        },
+        {
+          id: "exo-33", ue: "UE 7", type: "concept", badge: "UE 7 • Pastille de Contrôle (PCV)",
+          title: "Exercice 33 : Lecture et interprétation de la PCV",
+          context: "Avant de reconstituer un flacon de vaccin anti-rougeoleux (VAR) dont la date de péremption est encore valide pour 8 mois, vous observez que le carré intérieur de la Pastille de Contrôle du Vaccin (PCV) est devenu exactement de la même couleur que le cercle extérieur (stade 3). Quelle décision prenez-vous ?",
+          options: [
+            "Utiliser le flacon car la date de péremption imprimée n'est pas dépassée",
+            "Ne pas utiliser le flacon, le marquer pour destruction et utiliser un autre flacon au stade 1 ou 2",
+            "Remettre le flacon au congélateur pendant 24 heures pour éclaircir la pastille",
+            "Doubler la dose injectée pour compenser la perte d'activité"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La PCV mesure l'exposition cumulée à la chaleur et prime toujours sur la date de péremption imprimée : dès que le carré intérieur atteint la couleur du cercle (<strong>stade 3</strong>) ou la dépasse (<strong>stade 4</strong>), le vaccin a perdu son activité et doit être écarté."
+        },
+        {
+          id: "exo-34", ue: "UE 7", type: "concept", badge: "UE 7 • Immunité collective",
+          title: "Exercice 34 : Seuil d'immunité collective et contagiosité",
+          context: "Pourquoi l'OMS recommande-t-elle une couverture vaccinale d'au moins 95 % à deux doses pour éliminer la rougeole, alors qu'une couverture d'environ 80 à 85 % suffit à interrompre la circulation de la poliomyélite ?",
+          options: [
+            "Parce que le vaccin contre la rougeole est moins efficace que le vaccin antipolio",
+            "Parce que le taux de reproduction de base (R0) de la rougeole est très élevé (12 à 18 cas secondaires par cas index), exigeant une immunité collective plus élevée (Seuil = 1 − 1/R0)",
+            "Parce que la rougeole ne touche que les adultes",
+            "Parce que le virus de la rougeole se transmet par l'eau contaminée"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Le seuil critique d'immunité collective dépend directement de la contagiosité de l'agent pathogène mesurée par son $R_0$ ($Seuil = 1 - 1/R_0$). Avec un $R_0 \approx 15$, la rougeole exige $1 - 1/15 \approx 93\text{--}95\%$ d'immunité."
+        },
+        {
+          id: "exo-35", ue: "UE 7", type: "cas", badge: "UE 7 • Gestion des MAPI",
+          title: "Exercice 35 : Conduite devant un regroupement de MAPI",
+          context: "Deux heures après une séance de vaccination scolaire au Td, cinq élèves d'une même classe présentent un abcès chaud au point d'injection et une fièvre élevée. Quelle est l'hypothèse étiologique prioritaire et l'action immédiate requise ?",
+          options: [
+            "Une réaction allergique génétique familiale ; ne rien signaler",
+            "Une erreur programmatique (faute d'asepsie, aiguille non stérile ou flacon contaminé conservé hors normes) imposant la suspension immédiate du lot incriminé, la prise en charge médicale des élèves et la notification urgente d'une MAPI groupée",
+            "Un effet secondaire normal attendu chez 50 % des vaccinés",
+            "Une carence en vitamine A"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La survenue simultanée d'abcès infectieux chez plusieurs sujets vaccinés lors d'une même séance signe quasi certainement une <strong>erreur programmatique</strong> (contamination bactérienne). Il faut traiter les patients, mettre le lot en quarantaine et déclencher l'investigation MAPI sous 24 h."
+        },
+
+        // ================= UE 8 (Ex 36 à 40) =================
+        {
+          id: "exo-36", ue: "UE 8", type: "concept", badge: "UE 8 • SONUB vs SONUC",
+          title: "Exercice 36 : Différenciation entre SONUB et SONUC",
+          context: "Un centre de santé urbain est qualifié pour assurer les Soins Obstétricaux et Néonatals d'Urgence de Base (SONUB). Quelles sont les deux interventions majeures qui relèvent exclusivement de l'hôpital de district (SONUC) et ne font pas partie des 7 fonctions du SONUB ?",
+          options: [
+            "L'administration d'oxytocine et de sulfate de magnésium",
+            "La césarienne (chirurgie obstétricale) et la transfusion sanguine",
+            "La délivrance artificielle du placenta et la réanimation néonatale au ballon",
+            "L'extraction par ventouse et l'antibiothérapie parentérale"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Le SONUB comprend les 7 fonctions médicales et instrumentales de base, tandis que le <strong>SONUC</strong> (9 fonctions) y ajoute le plateau chirurgical (<strong>césarienne</strong>) et la banque de sang (<strong>transfusion sanguine</strong>)."
+        },
+        {
+          id: "exo-37", ue: "UE 8", type: "cas", badge: "UE 8 • Prévention HPP (GATPA)",
+          title: "Exercice 37 : Application de la GATPA en salle de naissance",
+          context: "Afin de prévenir l'hémorragie de la délivrance (première cause directe de décès maternel), quels sont les trois gestes coordonnés de la Gestion Active de la Troisième Période de l'Accouchement (GATPA) ?",
+          options: [
+            "1. Révision utérine systématique à la main ; 2. Perfusion de sérum glucosé ; 3. Sonde vésicale permanente",
+            "1. Administration d'un utérotonique (Oxytocine 10 UI IM) dans la minute suivant la naissance ; 2. Traction contrôlée du cordon avec contre-pression sus-pubienne ; 3. Massage utérin après délivrance du placenta",
+            "1. Césarienne prophylactique ; 2. Transfusion systématique ; 3. Antibiothérapie pendant 10 jours",
+            "1. Traction brutale du cordon dès l'expulsion de la tête ; 2. Glace sur l'abdomen ; 3. Repos strict sans surveillance"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La GATPA associe systématiquement après vérification de l'absence d'un second fœtus : <strong>1) Oxytocine 10 UI IM</strong> dans la minute, <strong>2) Traction contrôlée du cordon</strong> lors d'une contraction avec contre-pression sus-pubienne, et <strong>3) Massage du fond utérin</strong>."
+        },
+        {
+          id: "exo-38", ue: "UE 8", type: "cas", badge: "UE 8 • Algorithme PCIME",
+          title: "Exercice 38 : Évaluation d'un enfant fébrile et polypnéique selon la PCIME",
+          context: "Un enfant de 8 mois est amené pour toux et fièvre depuis 2 jours. Il n'a aucun signe général de danger, pas de tirage sous-costal ni de stridor, mais sa fréquence respiratoire mesurée sur une minute complète est de 56 respirations/minute. Selon l'algorithme de la PCIME, quelle est la classification correcte ?",
+          options: [
+            "Toux ou rhume simple (pas de pneumonie)",
+            "Pneumonie (respiration rapide ≥ 50/min chez un nourrisson de 2 à 11 mois), nécessitant un traitement antibiotique oral (amoxicilline) à domicile et un contrôle à 48 h",
+            "Pneumonie grave ou maladie très grave nécessitant une hospitalisation immédiate",
+            "Asthme bronchique chronique"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Chez l'enfant de <strong>2 à 11 mois</strong>, le seuil de respiration rapide est <strong>≥ 50 cycles/min</strong> (≥ 40/min entre 12 et 59 mois). En l'absence de signes généraux de danger et de tirage sous-costal, l'enfant est classé <strong>Pneumonie</strong> (classification jaune) et traité en ambulatoire par amoxicilline."
+        },
+        {
+          id: "exo-39", ue: "UE 8", type: "concept", badge: "UE 8 • Consultations Prénatales",
+          title: "Exercice 39 : Traitement Préventif Intermittent (TPI) du paludisme chez la femme enceinte",
+          context: "Selon les directives OMS et nationales en zone d'endémie palustre, à partir de quel moment de la grossesse doit débuter l'administration du Traitement Préventif Intermittent à la Sulfadoxine-Pyriméthamine (TPI-SP) ?",
+          options: [
+            "Dès les premières semaines du 1er trimestre (avant 12 SA)",
+            "Dès le début du 2e trimestre (à partir de 13 semaines d'aménorrhée / perception des mouvements actifs fœtaux), avec des doses espacées d'au moins 1 mois jusqu'à l'accouchement",
+            "Uniquement au cours du 9e mois avant l'accouchement",
+            "Uniquement si la femme présente une fièvre élevée"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La Sulfadoxine-Pyriméthamine est contre-indiquée au 1er trimestre (risque tératogène théorique lié à l'antifolate) ; elle est administrée en prise supervisée dès le début du <strong>2e trimestre (≥ 13 SA)</strong> lors de chaque contact CPN espacé d'au moins un mois."
+        },
+        {
+          id: "exo-40", ue: "UE 8", type: "cas", badge: "UE 8 • Protocole Malnutrition",
+          title: "Exercice 40 : Décision d'hospitalisation en URENI (MAS compliquée)",
+          context: "Un enfant de 20 mois présente un Périmètre Brachial (PB) à 108 mm, des œdèmes bilatéraux des pieds (+), une fièvre à 39,2 °C et refuse de consommer l'aliment thérapeutique prêt à l'emploi lors du test de l'appétit. Quelle est la conduite immédiate ?",
+          options: [
+            "Remettre 7 sachets de Plumpy'Nut à la mère pour traitement à domicile (URENAS)",
+            "Hospitaliser l'enfant en Unité de Récupération Nutritionnelle Intensive (URENI) pour prise en charge médicale des complications et alimentation initiale par lait thérapeutique F-75",
+            "Administer immédiatement une perfusion rapide de sérum salé et du fer à forte dose dès le premier jour",
+            "Renvoyer l'enfant en URENAM (malnutrition modérée)"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La présence d'une complication médicale (fièvre élevée) et l'échec du test de l'appétit imposent une hospitalisation en <strong>URENI</strong> (Phase 1 avec lait F-75 ; le fer est strictement contre-indiqué en phase initiale car il favorise la prolifération bactérienne et le stress oxydatif)."
+        },
+
+        // ================= UE 9 (Ex 41 à 45) =================
+        {
+          id: "exo-41", ue: "UE 9", type: "concept", badge: "UE 9 • Péril fécal (5 F)",
+          title: "Exercice 41 : Barrières primaires et secondaires contre le péril fécal",
+          context: "Dans le diagramme de transmission fécale-orale (les 5 F), quelle mesure constitue la barrière PRIMAIRE la plus efficace pour empêcher les agents pathogènes fécaux d'atteindre l'environnement et les vecteurs ?",
+          options: [
+            "La prescription d'antibiotiques après apparition de la diarrhée",
+            "L'isolement des excréta humains dans des latrines hygiéniques (fin de la défécation à l'air libre) et le lavage des mains au savon après défécation",
+            "La vaccination contre le tétanos",
+            "L'utilisation de moustiquaires imprégnées"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Les barrières primaires bloquent le passage des germes dès la sortie de l'organisme humain (latrines hygiéniques + lavage des mains après contact fécal), avant même qu'ils ne contaminent l'eau, les mouches ou les aliments."
+        },
+        {
+          id: "exo-42", ue: "UE 9", type: "cas", badge: "UE 9 • Chloration de l'eau",
+          title: "Exercice 42 : Potabilisation d'une eau de puits turbide en urgence",
+          context: "En période d'épidémie de choléra, des ménages puisent une eau trouble (turbide) dans un marigot. Quelle séquence de traitement à domicile garantit une désinfection efficace par le chlore ?",
+          options: [
+            "Verser directement le chlore dans l'eau boueuse et boire immédiatement",
+            "1. Décantation et filtration (tissu propre/filtre) pour éliminer les matières en suspension ; 2. Chloration ; 3. Attendre 30 minutes de temps de contact (vérifier un chlore résiduel libre de 0,5 à 1 mg/L)",
+            "Filtrer sur un tissu et boire sans désinfection",
+            "Exposer l'eau trouble à l'ombre pendant 2 heures"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Les matières organiques en suspension consomment et neutralisent le chlore. Il faut donc <strong>clarifier (décanter/filtrer)</strong> l'eau avant de chlorer, puis respecter un temps de contact minimum de <strong>30 minutes</strong>."
+        },
+        {
+          id: "exo-43", ue: "UE 9", type: "concept", badge: "UE 9 • Tri des DBM",
+          title: "Exercice 43 : Code couleur international du tri des Déchets Biomédicaux",
+          context: "Au bloc d'accouchement et en salle de soins, comment doivent être triés respectivement : (1) un placenta, (2) une compresse imbibée de sang, (3) une aiguille usagée, et (4) l'emballage papier d'une seringue ?",
+          options: [
+            "(1) Sac rouge — (2) Sac jaune — (3) Boîte de sécurité jaune rigide — (4) Sac noir",
+            "(1) Sac noir — (2) Boîte rigide — (3) Sac rouge — (4) Sac jaune",
+            "(1) Sac jaune — (2) Sac noir — (3) Sac rouge — (4) Boîte rigide",
+            "Tous ensemble dans un sac jaune unique"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong> Le tri à la source impose : déchets anatomiques en <strong>sac/conteneur rouge</strong>, déchets infectieux mous en <strong>sac jaune</strong>, objets piquants/coupants en <strong>boîte de sécurité rigide</strong>, et déchets assimilables aux ordures ménagères en <strong>sac noir</strong>."
+        },
+        {
+          id: "exo-44", ue: "UE 9", type: "concept", badge: "UE 9 • Lutte antivectorielle",
+          title: "Exercice 44 : Stratégies de lutte antivectorielle intégrée",
+          context: "Pourquoi associe-t-on le comblement des flaques d'eau stagnante (lutte antilarvaire) à la distribution de moustiquaires imprégnées d'insecticide à longue durée d'action (MILDA) et à la pulvérisation intradomiciliaire (PID) ?",
+          options: [
+            "Parce que les larves d'anophèles transmettent directement le paludisme par piqûre",
+            "Pour agir simultanément sur la densité des vecteurs (stade aquatique larvaire) et sur la longévité/contact homme-vecteur des moustiques adultes (stade aérien)",
+            "Uniquement pour éliminer les mouches domestiques",
+            "Parce que les MILDA ne sont efficaces que le jour"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La lutte antivectorielle intégrée combine des actions environnementales contre les gîtes larvaires (réduction de la population vectorielle) et des actions chimiques/physiques contre les femelles adultes (réduction de la survie et du contact homme-vecteur nocturne)."
+        },
+        {
+          id: "exo-45", ue: "UE 9", type: "cas", badge: "UE 9 • Sécurité des injections",
+          title: "Exercice 45 : Prévention des Accidents d'Exposition au Sang (AES)",
+          context: "Un infirmier se pique accidentellement le doigt avec une aiguille creuse souillée de sang après un prélèvement veineux chez un patient. Quelle est la séquence des premiers gestes locaux d'urgence dans les 5 premières minutes ?",
+          options: [
+            "Faire saigner abondamment le doigt en pressant fort puis appliquer de l'eau de Javel pure",
+            "Ne pas faire saigner ; laver immédiatement à l'eau courante et au savon pendant au moins 5 minutes, rincer abondamment, puis désinfecter par trempage 5 minutes dans un antiseptique (Dakin, eau de Javel diluée à 2,6 % au 1/10e, ou Bétadine dermique) avant évaluation médicale du risque VIH/VHB/VHC",
+            "Appliquer un garrot à la base du doigt pendant 1 heure",
+            "Attendre le lendemain matin sans laver la plaie"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Il ne faut <strong>jamais faire saigner</strong> (cela favorise la micro-diffusion virale). On lave immédiatement à l'eau et au savon, on désinfecte par contact prolongé (5 min) avec un dérivé chloré ou iodé, puis on évalue sans délai l'indication d'une prophylaxie post-exposition (PPE) dans les 4 premières heures (max 48 h)."
+        },
+
+        // ================= UE 10 (Ex 46 à 50) =================
+        {
+          id: "exo-46", ue: "UE 10", type: "calcul", badge: "UE 10 • Priorisation de Hanlon",
+          title: "Exercice 46 : Calcul du score de priorité selon la méthode de Hanlon",
+          context: "Une équipe cadre de district utilise la formule de Hanlon : Score = (A + B) × C × D pour classer deux problèmes de santé. Problème 1 (Paludisme grave) : Ampleur A = 9, Gravité B = 8, Efficacité C = 1,2, Faisabilité PEARL D = 1. Problème 2 (Maladie génétique rare sans traitement) : A = 2, B = 9, C = 0,5, Faisabilité D = 0 (non faisable). Calculez les scores respectifs.",
+          options: [
+            "Problème 1 = 20,4 ; Problème 2 = 0 (écarté faute de faisabilité PEARL)",
+            "Problème 1 = 86,4 ; Problème 2 = 5,5",
+            "Problème 1 = 18,2 ; Problème 2 = 11,5",
+            "Problème 1 = 20,4 ; Problème 2 = 5,5"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong><br>• <strong>Problème 1 :</strong> (9 + 8) × 1,2 × 1 = 17 × 1,2 × 1 = <strong>20,4</strong>.<br>• <strong>Problème 2 :</strong> (2 + 9) × 0,5 × 0 = <strong>0</strong>. Dans la méthode de Hanlon, le facteur D (PEARL) est multiplicatif (0 ou 1) : si une intervention n'est pas faisable techniquement ou légalement (D = 0), le score tombe à 0."
+        },
+        {
+          id: "exo-47", ue: "UE 10", type: "concept", badge: "UE 10 • Objectifs SMART",
+          title: "Exercice 47 : Formulation d'un objectif opérationnel SMART",
+          context: "Parmi les formulations suivantes inscrites dans un plan d'action annuel de district, laquelle respecte rigoureusement les cinq critères d'un objectif SMART ?",
+          options: [
+            "Améliorer considérablement la santé des femmes enceintes dans le district",
+            "Faire passer le taux d'accouchements assistés par un personnel qualifié de 62 % à 80 % dans les 12 aires de santé du district d'ici le 31 décembre",
+            "Sensibiliser la population sur l'importance des consultations prénatales",
+            "Éradiquer définitivement toutes les maladies infectieuses du pays en 3 mois"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> La deuxième proposition est <strong>S</strong>pécifique (accouchements assistés), <strong>M</strong>esurable (de 62 % à 80 %), <strong>A</strong>tteignable, <strong>R</strong>éaliste (+18 points en 1 an) et <strong>T</strong>emporellement définie (d'ici le 31 décembre)."
+        },
+        {
+          id: "exo-48", ue: "UE 10", type: "concept", badge: "UE 10 • Économie de la santé",
+          title: "Exercice 48 : Efficacité, Effectivité, Efficience et Équité",
+          context: "Deux stratégies permettent chacune d'éviter 100 décès infantiles par pneumonie dans un district : la stratégie A coûte 15 millions de FCFA et la stratégie B coûte 42 millions de FCFA pour exactement le même résultat sanitaire. Quel critère économique permet de privilégier la stratégie A ?",
+          options: [
+            "L'efficience (meilleur rapport résultats obtenus / ressources financières consommées)",
+            "L'équité horizontale",
+            "La morbidité proportionnelle",
+            "La sensibilité intrinsèque"
+          ],
+          correctIndex: 0,
+          explanation: "<strong>Correction :</strong> L'<strong>efficience</strong> mesure l'optimisation de l'allocation des ressources : à résultat identique (100 décès évités), la stratégie la moins coûteuse est la plus efficiente (analyse coût-efficacité)."
+        },
+        {
+          id: "exo-49", ue: "UE 10", type: "concept", badge: "UE 10 • Suivi vs Évaluation",
+          title: "Exercice 49 : Distinction méthodologique entre Suivi et Évaluation",
+          context: "Chaque mois, l'équipe de district vérifie le nombre de séances de vaccination avancées réalisées par rapport aux séances prévues et contrôle l'état des stocks de vaccins, tandis qu'à la fin de l'année elle mesure l'évolution du taux de couverture vaccinale et de l'incidence de la rougeole. Comment nomme-t-on respectivement ces deux démarches ?",
+          options: [
+            "Évaluation d'impact mensuelle et Suivi annuel",
+            "Suivi (monitoring continu des activités et intrants) et Évaluation (mesure périodique des résultats et de l'impact)",
+            "Surveillance sentinelle et Audit financier",
+            "Recensement et Méta-analyse"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Le <strong>suivi (monitoring)</strong> porte de manière continue sur le processus (intrants et activités), alors que l'<strong>évaluation</strong> apprécie périodiquement l'atteinte des résultats (effets) et de l'impact sur la santé de la population."
+        },
+        {
+          id: "exo-50", ue: "UE 10", type: "cas", badge: "UE 10 • Communication CCSC",
+          title: "Exercice 50 : Application du modèle de changement de comportement (Prochaska)",
+          context: "Lors d'une causerie éducative sur la planification familiale, une mère de 4 enfants déclare : « Je sais que les grossesses rapprochées fatiguent mon corps et j'y réfléchis sérieusement, mais j'ai peur des effets secondaires des méthodes modernes et je n'ai pas encore pris ma décision. » À quel stade du modèle transthéorique de Prochaska se trouve-t-elle et quelle approche de communication adopter ?",
+          options: [
+            "Stade de pré-contemplation : lui imposer autoritairement une méthode sans discussion",
+            "Stade de contemplation (ambivalence) : pratiquer le counseling empathique, lever les rumeurs sur les effets secondaires et renforcer son auto-efficacité pour faciliter le passage à la préparation",
+            "Stade de maintien : clôturer définitivement le suivi",
+            "Stade de rechute : abandonner toute sensibilisation"
+          ],
+          correctIndex: 1,
+          explanation: "<strong>Correction :</strong> Au stade de <strong>contemplation</strong>, la personne reconnaît le problème mais reste ambivalente face aux barrières perçues. Le counseling personnalisé et rassurant permet de lever les freins et de l'accompagner vers les stades de <em>préparation</em> puis d'<em>action</em>."
+        }
+      ];
+
+      // Persistance locale de la progression
+      const STORAGE_KEY = "msc_sp_progress_v2";
+      let savedState = { visited: [], answers: {} };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) savedState = JSON.parse(raw);
+      } catch (e) {}
+
+      const visitedModules = new Set(savedState.visited || []);
+      const userAnswers = savedState.answers || {};
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            visited: Array.from(visitedModules),
+            answers: userAnswers
+          }));
+        } catch (e) {}
+      }
+
+      const modulesContainer = document.getElementById("modules");
+      const examContainer = document.getElementById("exam-container");
+      const exoCounterBanner = document.getElementById("exoCounterBanner");
+      const dialog = document.getElementById("moduleDialog");
+      const dialogTitle = document.getElementById("dialogTitle");
+      const dialogBody = document.getElementById("dialogBody");
+      const closeDialogBtn = document.getElementById("closeDialog");
+
+      let currentModuleCat = "all";
+      let currentExoUe = "all";
+      let currentExoLevel = "all";
+
+      function updateStats() {
+        const visitedEl = document.getElementById("visitedCount");
+        const solvedEl = document.getElementById("exoSolvedCount");
+        const avgEl = document.getElementById("exoScoreAvg");
+
+        const answeredIds = Object.keys(userAnswers);
+        let correctCount = 0;
+        answeredIds.forEach(id => {
+          const exo = PUBLIC_HEALTH_EXERCISES.find(e => e.id === id);
+          if (exo && userAnswers[id] === exo.correctIndex) correctCount++;
+        });
+
+        if (visitedEl) visitedEl.textContent = `${visitedModules.size} / ${PUBLIC_HEALTH_MODULES.length}`;
+        if (solvedEl) solvedEl.textContent = `${answeredIds.length} / ${PUBLIC_HEALTH_EXERCISES.length}`;
+        if (avgEl) {
+          const pct = answeredIds.length > 0 ? Math.round((correctCount / answeredIds.length) * 100) : 0;
+          avgEl.textContent = `${pct}%`;
+        }
+      }
+
+      function openModuleModal(mod) {
+        visitedModules.add(mod.id);
+        persistState();
+        updateStats();
+        renderModules(currentModuleCat);
+
+        dialogTitle.textContent = `${mod.code} — ${mod.title}`;
+        dialogBody.innerHTML = `
+          <div class="dialog-section">
+            <h4>Objectifs pédagogiques de la leçon</h4>
+            <ul>${mod.objectives.map(o => `<li>${o}</li>`).join("")}</ul>
+          </div>
+          ${mod.content}
+          <div style="margin-top: 1.2rem; display: flex; justify-content: flex-end; gap: 0.5rem;">
+            <button type="button" class="primary" id="modalGoToExoBtn">
+              S'entraîner sur les 5 exercices de ${mod.ue} →
+            </button>
+          </div>
+        `;
+
+        const goBtn = document.getElementById("modalGoToExoBtn");
+        if (goBtn) {
+          goBtn.addEventListener("click", () => {
+            if (typeof dialog.close === "function") dialog.close();
+            else dialog.removeAttribute("open");
+            const ueSelect = document.getElementById("exoUeSelect");
+            if (ueSelect) {
+              ueSelect.value = mod.ue;
+              currentExoUe = mod.ue;
+              renderExercises();
+            }
+            const examSection = document.getElementById("section-exams");
+            if (examSection) examSection.scrollIntoView({ behavior: "smooth" });
+          });
+        }
+
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute("open", "true");
+        }
+      }
+
+      if (closeDialogBtn && dialog) {
+        closeDialogBtn.addEventListener("click", () => {
+          if (typeof dialog.close === "function") dialog.close();
+          else dialog.removeAttribute("open");
+        });
+      }
+
+      function renderModules(category = "all") {
+        if (!modulesContainer) return;
+        currentModuleCat = category;
+        const filtered = category === "all"
+          ? PUBLIC_HEALTH_MODULES
+          : PUBLIC_HEALTH_MODULES.filter(m => m.cat === category);
+
+        modulesContainer.innerHTML = filtered.map(mod => {
+          const isRead = visitedModules.has(mod.id);
+          return `
+            <article class="sp-card">
+              <div>
+                <div class="sp-card-top">
+                  <span class="sp-card-badge">${mod.code}</span>
+                  <span class="sp-card-status ${isRead ? "read" : ""}">
+                    ${isRead ? "✓ Leçon étudiée" : "Non lue"}
+                  </span>
+                </div>
+                <h3>${mod.title}</h3>
+                <p>${mod.summary}</p>
+              </div>
+              <div class="sp-card-actions">
+                <button type="button" class="sp-btn" data-mod-id="${mod.id}">
+                  Lire le cours complet
+                </button>
+                <button type="button" class="sp-btn sp-btn-secondary" data-ue-jump="${mod.ue}">
+                  5 Exercices
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        modulesContainer.querySelectorAll("[data-mod-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const mod = PUBLIC_HEALTH_MODULES.find(m => m.id === btn.dataset.modId);
+            if (mod) openModuleModal(mod);
+          });
+        });
+
+        modulesContainer.querySelectorAll("[data-ue-jump]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const ueSelect = document.getElementById("exoUeSelect");
+            if (ueSelect) {
+              ueSelect.value = btn.dataset.ueJump;
+              currentExoUe = btn.dataset.ueJump;
+              renderExercises();
+            }
+            const examSection = document.getElementById("section-exams");
+            if (examSection) examSection.scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      function renderExercises() {
+        if (!examContainer) return;
+        const filtered = PUBLIC_HEALTH_EXERCISES.filter(e => {
+          const matchUe = currentExoUe === "all" || e.ue === currentExoUe;
+          const matchLevel = currentExoLevel === "all" || e.type === currentExoLevel;
+          return matchUe && matchLevel;
+        });
+
+        if (exoCounterBanner) {
+          exoCounterBanner.textContent = `Affichage de ${filtered.length} exercice(s) sur ${PUBLIC_HEALTH_EXERCISES.length}`;
+        }
+
+        examContainer.innerHTML = filtered.map(exo => {
+          const savedChoice = userAnswers[exo.id];
+          const hasAnswered = savedChoice !== undefined;
+          const isCorrect = hasAnswered && savedChoice === exo.correctIndex;
+
+          return `
+            <div class="exo-block" id="${exo.id}">
+              <div class="exo-header">
+                <strong>${exo.title}</strong>
+                <span class="exo-tag">${exo.badge}</span>
+              </div>
+              <div class="exo-context">${exo.context}</div>
+              <div class="exo-options">
+                ${exo.options.map((opt, idx) => `
+                  <label class="exo-option">
+                    <input type="radio" name="opt-${exo.id}" value="${idx}" ${savedChoice === idx ? "checked" : ""} />
+                    <span>${opt}</span>
+                  </label>
+                `).join("")}
+              </div>
+              <button type="button" class="primary sp-check-exo" data-exo-id="${exo.id}">
+                Vérifier et afficher la correction
+              </button>
+              <div class="exo-feedback ${hasAnswered ? (isCorrect ? "ok" : "ko") : ""}" id="fb-${exo.id}">
+                ${hasAnswered ? `
+                  <p><strong>${isCorrect ? "✅ Bonne réponse !" : "❌ Réponse inexacte."}</strong></p>
+                  <div>${exo.explanation}</div>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        examContainer.querySelectorAll(".sp-check-exo").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const exo = PUBLIC_HEALTH_EXERCISES.find(e => e.id === btn.dataset.exoId);
+            if (!exo) return;
+            const selected = examContainer.querySelector(`input[name="opt-${exo.id}"]:checked`);
+            const fb = document.getElementById(`fb-${exo.id}`);
+            if (!selected) {
+              fb.className = "exo-feedback ko";
+              fb.innerHTML = "Veuillez cocher une réponse avant de valider.";
+              return;
+            }
+            const chosenIdx = Number(selected.value);
+            userAnswers[exo.id] = chosenIdx;
+            persistState();
+            updateStats();
+
+            const isCorrect = chosenIdx === exo.correctIndex;
+            fb.className = isCorrect ? "exo-feedback ok" : "exo-feedback ko";
+            fb.innerHTML = `
+              <p><strong>${isCorrect ? "✅ Bonne réponse !" : "❌ Réponse inexacte."}</strong></p>
+              <div>${exo.explanation}</div>
+            `;
+          });
+        });
+      }
+
+      // Écouteurs de filtres
+      document.querySelectorAll("#moduleFilters .sp-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#moduleFilters .sp-filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderModules(btn.dataset.cat);
+        });
+      });
+
+      const exoUeSelect = document.getElementById("exoUeSelect");
+      if (exoUeSelect) {
+        exoUeSelect.addEventListener("change", () => {
+          currentExoUe = exoUeSelect.value;
+          renderExercises();
+        });
+      }
+
+      document.querySelectorAll("#exoFilters .sp-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#exoFilters .sp-filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentExoLevel = btn.dataset.level;
+          renderExercises();
+        });
+      });
+
+      // Calculateur sanitaire
+      const formulaSelect = document.getElementById("formula");
+      const calcBtn = document.getElementById("calculate");
+      const calcResult = document.getElementById("calcResult");
+      const numLabel = document.getElementById("numLabel");
+      const denLabel = document.getElementById("denLabel");
+
+      const FORMULA_META = {
+        coverage: { a: "Enfants vaccinés dans la cible", b: "Population cible totale", factor: 100, unit: "%", note: "Objectif PEV standard : ≥ 80 % par district (≥ 90 % au niveau national)." },
+        dropout_rate: { a: "Différence (Doses initiales − Doses finales)", b: "Doses initiales (ex. Penta 1)", factor: 100, unit: "%", note: "Seuil d'alerte : ≥ 10 % indique un problème d'utilisation/fidélisation." },
+        incidence: { a: "Nouveaux cas sur la période", b: "Population à risque", factor: 1000, unit: "pour 1 000", note: "Mesure la vitesse d'apparition des nouveaux cas." },
+        prevalence: { a: "Cas totaux (nouveaux + anciens)", b: "Population totale examinée", factor: 100, unit: "%", note: "Mesure le fardeau global de la maladie à un instant donné." },
+        attack_rate: { a: "Nouveaux cas pendant l'épisode", b: "Population exposée au risque", factor: 100, unit: "%", note: "Indicateur clé des investigations d'épidémies et TIAC." },
+        lethality: { a: "Décès dus à la maladie", b: "Total des cas de cette maladie", factor: 100, unit: "%", note: "Mesure la gravité clinique et la qualité de la prise en charge." },
+        infant_mortality: { a: "Décès d'enfants de 0 à 11 mois", b: "Naissances vivantes de l'année", factor: 1000, unit: "pour 1 000 NV", note: "Indicateur synthétique du niveau de développement sanitaire." },
+        maternal_mortality: { a: "Décès maternels (grossesse jusqu'à J42)", b: "Naissances vivantes de l'année", factor: 100000, unit: "pour 100 000 NV", note: "Exclut les causes accidentelles ou fortuites." },
+        sensitivity: { a: "Vrais Positifs (VP)", b: "Total des vrais malades (VP + FN)", factor: 100, unit: "%", note: "Une sensibilité élevée élimine les faux négatifs." },
+        specificity: { a: "Vrais Négatifs (VN)", b: "Total des vrais sains (VN + FP)", factor: 100, unit: "%", note: "Une spécificité élevée élimine les faux positifs." },
+        vpp: { a: "Vrais Positifs (VP)", b: "Total des tests positifs (VP + FP)", factor: 100, unit: "%", note: "Varie directement selon la prévalence de la maladie dans la population." },
+        relative_risk: { a: "Incidence chez les exposés (ex. 0.10)", b: "Incidence chez les non-exposés (ex. 0.02)", factor: 1, unit: "(sans unité)", note: "RR > 1 : facteur de risque ; RR < 1 : facteur protecteur ; RR = 1 : nul." }
+      };
+
+      if (formulaSelect) {
+        formulaSelect.addEventListener("change", () => {
+          const meta = FORMULA_META[formulaSelect.value];
+          if (meta && numLabel && denLabel) {
+            numLabel.childNodes[0].textContent = `${meta.a} `;
+            denLabel.childNodes[0].textContent = `${meta.b} `;
+          }
+        });
+      }
+
+      if (calcBtn && formulaSelect && calcResult) {
+        calcBtn.addEventListener("click", () => {
+          const a = parseFloat(document.getElementById("num").value);
+          const b = parseFloat(document.getElementById("den").value);
+          const meta = FORMULA_META[formulaSelect.value];
+          if (isNaN(a) || isNaN(b) || b === 0 || !meta) {
+            calcResult.innerHTML = "<strong>Erreur :</strong> Veuillez saisir deux valeurs numériques valides (dénominateur non nul).";
+            return;
+          }
+          const res = (a / b) * meta.factor;
+          calcResult.innerHTML = `
+            <strong>Résultat : ${res.toFixed(2)} ${meta.unit}</strong><br>
+            <span>Calcul : (${a} / ${b}) × ${meta.factor}</span><br>
+            <em>Repère pédagogique : ${meta.note}</em>
+          `;
+        });
+      }
+
+      // Boutons du menu latéral
+      const quickEpidemio = document.getElementById("drawerQuickEpidemio");
+      if (quickEpidemio) {
+        quickEpidemio.addEventListener("click", () => {
+          const mod4 = PUBLIC_HEALTH_MODULES.find(m => m.id === "mod-4");
+          if (mod4) openModuleModal(mod4);
+        });
+      }
+
+      const resetBtn = document.getElementById("drawerSyncNow");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (confirm("Voulez-vous réinitialiser vos réponses aux 50 exercices et votre suivi de lecture ?")) {
+            visitedModules.clear();
+            Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+            persistState();
+            updateStats();
+            renderModules(currentModuleCat);
+            renderExercises();
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderModules("all");
+        renderExercises();
+        updateStats();
+      });
+    })();
+  </script>
+</body>
+</html>
